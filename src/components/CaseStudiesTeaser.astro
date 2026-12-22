@@ -1,12 +1,16 @@
 ---
 import Section from './Section.astro';
+import type { Lang } from '../i18n/ui';
+import { getT, path } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = getT(lang).cases;
 ---
 <Section>
   <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
     <div>
-      <h2 class="text-3xl font-semibold">Case studies</h2>
-      <p class="mt-2 max-w-[48ch] text-stone-400">The process behind selected projects: problem, approach, result.</p>
+      <h2 class="text-3xl font-semibold">{t.title}</h2>
+      <p class="mt-2 max-w-[48ch] text-stone-400">{t.blurb}</p>
     </div>
-    <a href="/case-studies" class="rounded-full border border-line px-7 py-3.5 transition hover:border-accent">See all case studies →</a>
+    <a href={path(lang, '/case-studies')} class="rounded-full border border-line px-7 py-3.5 transition hover:border-accent">{t.all}</a>
   </div>
 </Section>

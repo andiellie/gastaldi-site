@@ -1,10 +1,41 @@
 ---
 import CopyEmail from './CopyEmail.astro';
-import { site } from '../data/site';
+import { site, type Lang } from '../i18n/ui';
+import { getT, path } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = getT(lang);
+const nav = [
+  { label: t.nav.about, href: path(lang, '/#about') },
+  { label: t.nav.projects, href: path(lang, '/#projects') },
+  { label: t.nav.cases, href: path(lang, '/case-studies') },
+  { label: t.nav.contact, href: path(lang, '/#contact') },
+];
 ---
-<footer class="border-t border-line py-8">
-  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-stone-400 sm:flex-row">
-    <span>© {new Date().getFullYear()} {site.name}</span>
-    <CopyEmail email={site.email} />
+<footer class="bg-black text-stone-400">
+  <div class="mx-auto max-w-5xl px-6 pb-8 pt-20">
+    <div class="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div>
+        <p class="text-3xl font-bold uppercase tracking-wider text-stone-100">{site.name}</p>
+        <p class="mt-4 max-w-[34ch] text-sm">{t.meta.role}</p>
+        <div class="mt-6"><CopyEmail email={site.email} label={t.footer.copy} done={t.footer.copied} /></div>
+      </div>
+      <nav aria-label="Footer">
+        <p class="mb-4 text-xs uppercase tracking-[.12em] text-stone-500">{t.footer.nav}</p>
+        <ul class="space-y-2 text-sm">{nav.map((i) => <li><a href={i.href} class="transition hover:text-accent">{i.label}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="mb-4 text-xs uppercase tracking-[.12em] text-stone-500">{t.footer.contact}</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href={`mailto:${site.email}`} class="transition hover:text-accent">{site.email}</a></li>
+          <li><a href={site.cv[lang]} download class="transition hover:text-accent">{t.footer.cv}</a></li>
+          <li><a href={site.linkedin} class="transition hover:text-accent">LinkedIn</a></li>
+          <li><a href={site.instagram} class="transition hover:text-accent">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-stone-500 sm:flex-row">
+      <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
+      <a href="#main" class="transition hover:text-accent">{t.footer.top}</a>
+    </div>
   </div>
 </footer>

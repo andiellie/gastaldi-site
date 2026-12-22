@@ -16,4 +16,4 @@ Research, decisions, and how you worked.
 
 ## The result
 
-What shipped and what changed.
+What shipped and what changed, with numbers if you have them.

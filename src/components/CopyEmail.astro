@@ -1,9 +1,9 @@
 ---
-interface Props { email: string }
-const { email } = Astro.props;
+interface Props { email: string; label: string; done: string }
+const { email, label, done } = Astro.props;
 ---
-<button type="button" data-copy-email={email} class="rounded-full border border-line px-4 py-2 text-sm transition hover:border-accent hover:text-stone-100">
-  <span data-label aria-live="polite">Copy email</span>
+<button type="button" data-copy-email={email} data-done={done} class="rounded-full border border-white/15 px-4 py-2 text-sm transition hover:border-accent hover:text-stone-100">
+  <span data-label aria-live="polite">{label}</span>
 </button>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
@@ -12,7 +12,7 @@ const { email } = Astro.props;
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copyEmail!);
-        label.textContent = 'Copied!';
+        label.textContent = btn.dataset.done!;
       } catch {
         label.textContent = btn.dataset.copyEmail!;
       }

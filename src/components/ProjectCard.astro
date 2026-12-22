@@ -1,6 +1,6 @@
 ---
-import type { Project } from '../data/projects';
-const { title, description, tags, href, image } = Astro.props as Project;
+interface Props { title: string; description: string; tags: readonly string[]; href: string; image?: string }
+const { title, description, tags, href, image } = Astro.props;
 ---
 <a href={href} class="block overflow-hidden rounded-2xl border border-line bg-card transition hover:-translate-y-1 hover:border-accent">
   {image

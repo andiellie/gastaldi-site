@@ -1,17 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Projects from '../components/Projects.astro';
-import CaseStudiesTeaser from '../components/CaseStudiesTeaser.astro';
-import Contact from '../components/Contact.astro';
-import ResumeCTA from '../components/ResumeCTA.astro';
+// Root: send visitors to their language (Spanish default; English if the browser prefers it).
 ---
-<BaseLayout>
-  <Hero />
-  <About />
-  <Projects />
-  <CaseStudiesTeaser />
-  <Contact />
-  <ResumeCTA />
-</BaseLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Andrea Gastaldi</title>
+    <link rel="canonical" href="/es/" />
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <script is:inline>
+      var l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+      location.replace('/' + l + '/');
+    </script>
+  </head>
+  <body><a href="/es/">Español</a> · <a href="/en/">English</a></body>
+</html>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { langs, getT, path } from '../../../i18n/utils';
+import type { Lang } from '../../../i18n/ui';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = getT(lang).cases;
+const entries = (await getCollection('case-studies'))
+  .filter((e) => e.id.startsWith(`${lang}/`))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout lang={lang} title={t.title} description={t.blurb}>
+  <div class="mx-auto max-w-5xl px-6 py-20">
+    <a href={path(lang, '/')} class="text-sm text-stone-400 hover:text-stone-100">{t.back}</a>
+    <h1 class="mb-4 mt-6 text-4xl font-bold sm:text-6xl">{t.title}</h1>
+    <p class="mb-14 max-w-[52ch] text-stone-400">{t.blurb}</p>
+    <div class="grid gap-6 md:grid-cols-2">
+      {entries.map((e) => (
+        <ProjectCard title={e.data.title} description={e.data.summary} tags={[e.data.role, String(e.data.year)]} href={path(lang, `/case-studies/${e.id.split('/')[1]}`)} image={e.data.cover} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

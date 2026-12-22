@@ -1,14 +1,17 @@
 ---
 import Section from './Section.astro';
 import ProjectCard from './ProjectCard.astro';
-import { projects } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+import { getT, path } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = getT(lang);
 ---
 <Section id="projects">
   <div class="mb-10 flex items-end justify-between">
-    <h2 class="text-3xl font-semibold">Projects</h2>
-    <a href="/case-studies" class="text-sm text-accent hover:underline">Deep dives →</a>
+    <h2 class="text-3xl font-semibold">{t.projects.title}</h2>
+    <a href={path(lang, '/case-studies')} class="text-sm text-accent hover:underline">{t.projects.more}</a>
   </div>
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {projects.map((p) => <ProjectCard {...p} />)}
+    {t.projectList.map((p) => <ProjectCard {...p} />)}
   </div>
 </Section>
