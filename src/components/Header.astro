@@ -3,53 +3,87 @@ import type { Lang } from '../i18n/ui';
 import { getT, path, langs, switchPath } from '../i18n/utils';
 const { lang } = Astro.props as { lang: Lang };
 const t = getT(lang);
-const pathname = Astro.url.pathname;
-const onCases = pathname.includes('/case-studies');
+const other = langs.find((l) => l !== lang)!;
+
 const nav = [
-  { label: t.nav.about, href: path(lang, '/#about'), id: 'about' },
   { label: t.nav.projects, href: path(lang, '/#projects'), id: 'projects' },
-  { label: t.nav.cases, href: path(lang, '/case-studies'), id: 'cases' },
+  { label: t.nav.about, href: path(lang, '/#about'), id: 'about' },
   { label: t.nav.contact, href: path(lang, '/#contact'), id: 'contact' },
-];
-const base = 'whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-medium transition-colors sm:px-[22px] sm:py-3 sm:text-[17px]';
-const on = 'bg-[#1c1c1e] text-white';
-const off = 'text-[#1c1c1e] hover:bg-black/5';
+] as const;
 ---
-<header class="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3">
-  <nav aria-label="Main" class="pointer-events-auto flex max-w-full items-center overflow-x-auto rounded-full bg-[#e8e7ec] p-1.5 shadow-lg shadow-black/30 [scrollbar-width:none] sm:p-2">
-    <ul class="flex items-center">
-      {nav.map((i) => (
-        <li><a href={i.href} data-nav={i.id} aria-current={onCases && i.id === 'cases' ? 'page' : undefined}
-               class={`${base} ${onCases && i.id === 'cases' ? on : off}`} data-on={on} data-off={off}>{i.label}</a></li>
-      ))}
-    </ul>
-    <div class="ml-1 flex shrink-0 items-center border-l border-black/10 pl-1 sm:ml-2 sm:pl-2" role="group" aria-label="Language">
-      {langs.map((l) => (
-        <a href={switchPath(pathname, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
-           class={`rounded-full px-2.5 py-2 text-[12px] font-semibold uppercase transition-colors sm:px-3 sm:text-[14px] ${l === lang ? 'underline decoration-2 underline-offset-4 text-[#1c1c1e]' : 'text-[#1c1c1e]/55 hover:text-[#1c1c1e]'}`}>{l}</a>
-      ))}
-    </div>
+<header class="tabbar-wrap">
+  <nav class="pill" aria-label="Main" data-tabbar>
+    <span class="indicator" aria-hidden="true" data-indicator></span>
+    {nav.map((i, idx) => (
+      <a href={i.href} class="tab" data-tab={i.id} aria-current={idx === 0 ? 'true' : undefined}>{i.label}</a>
+    ))}
+    <a href={switchPath(Astro.url.pathname, other)} hreflang={other} lang={other} class="lang" aria-label={other === 'en' ? 'English' : 'Español'}>{other}</a>
   </nav>
 </header>
+
+<style is:global>
+  :root { --spring: cubic-bezier(0.32, 0.72, 0, 1); }
+  .tabbar-wrap { position: fixed; z-index: 50; top: 16px; left: 0; right: 0; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+  .pill {
+    pointer-events: auto; position: relative; display: flex; align-items: center; max-width: 100%;
+    padding: 6px; border-radius: 9999px; background: #e8e7ec; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  }
+  .indicator {
+    position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 9999px; background: #1c1c1e;
+    transition: transform .5s var(--spring), width .5s var(--spring), opacity .2s; will-change: transform, width;
+  }
+  .tab {
+    position: relative; z-index: 1; white-space: nowrap; border-radius: 9999px; padding: 11px 18px;
+    font: 500 14px/1.2 var(--font-sans); color: #1c1c1e; text-decoration: none;
+    transition: color .3s var(--spring), transform .3s var(--spring); -webkit-tap-highlight-color: transparent;
+  }
+  .tab[aria-current="true"] { color: #fff; }
+  .tab:active { transform: scale(.96); }
+  .lang {
+    position: relative; z-index: 1; margin-left: 4px; padding: 11px 12px; border-left: 1px solid rgba(0,0,0,.12);
+    font: 600 12px/1.2 var(--font-sans); letter-spacing: .05em; text-transform: uppercase; color: rgba(28,28,30,.6); text-decoration: none; transition: color .2s;
+  }
+  .lang:hover { color: #1c1c1e; }
+  @media (min-width: 640px) {
+    .pill { padding: 8px; }
+    .indicator { top: 8px; bottom: 8px; }
+    .tab { padding: 14px 26px; font-size: 17px; }
+    .lang { padding: 14px 16px; margin-left: 8px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .indicator, .tab { transition: none !important; } }
+</style>
+
 <script>
-  // Highlight the pill that matches the section in view (home page only).
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
-  const sections = ['about', 'projects', 'contact']
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => !!el);
-  if (sections.length && !location.pathname.includes('/case-studies')) {
-    const set = (id: string | null) =>
-      links.forEach((a) => {
-        const active = a.dataset.nav === id;
-        const [on, off] = [a.dataset.on!.split(' '), a.dataset.off!.split(' ')];
-        a.classList.remove(...(active ? off : on));
-        a.classList.add(...(active ? on : off));
-      });
+  const bar = document.querySelector<HTMLElement>('[data-tabbar]')!;
+  const indicator = bar.querySelector<HTMLElement>('[data-indicator]')!;
+  const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+
+  const place = (animate = true) => {
+    const cur = tabs.find((t) => t.getAttribute('aria-current') === 'true');
+    if (!cur) { indicator.style.opacity = '0'; return; }
+    if (!animate) indicator.style.transition = 'none';
+    indicator.style.opacity = '1';
+    indicator.style.width = `${cur.offsetWidth}px`;
+    indicator.style.transform = `translateX(${cur.offsetLeft}px)`;
+    if (!animate) { void indicator.offsetWidth; indicator.style.transition = ''; }
+  };
+  const select = (id: string | null) => {
+    tabs.forEach((t) => (t.dataset.tab === id ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    place();
+  };
+
+  place(false);
+  addEventListener('resize', () => place(false));
+  document.fonts?.ready.then(() => place(false));
+
+  // Follow the section in view.
+  const sections = tabs.map((t) => document.getElementById(t.dataset.tab!)).filter((e): e is HTMLElement => !!e);
+  if (sections.length) {
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && set(e.target.id)),
+      (entries) => entries.forEach((e) => e.isIntersecting && select(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' }
     );
     sections.forEach((s) => io.observe(s));
-    addEventListener('scroll', () => scrollY < 200 && set(null), { passive: true });
   }
+  tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.tab!)));
 </script>

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "better-motion": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "computedHash": "0b1d25c25713c4b1fc8f69c843f4fd04f536074ca4d1171dd4354c2b40c77475"
+    },
+    "better-typography": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-typography/SKILL.md",
+      "computedHash": "44dd9381fa2f31882d9bccb1ee8bae040d75269d872a09d08b2ab71a57a0094b"
+    },
+    "better-ui": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-ui/SKILL.md",
+      "computedHash": "30e95ca9dd7cc6c97455c324d20b6df744fd68d782d6a3ecbcf53278d2c74af3"
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "1de710a849b303f915aed0f9bde2e8df3d4b48d24c6da51d49a0cdda929da55c"
+    },
+    "taste-copywriting": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "computedHash": "91047a48250ce8db5663c73c50fdd90fd8dd321d2133d3a8e8056e754e6eba2d"
+    }
+  }
+}

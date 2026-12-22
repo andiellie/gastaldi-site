@@ -1,21 +1,16 @@
 ---
 import Section from './Section.astro';
-import { site, type Lang } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 import { getT } from '../i18n/utils';
 const { lang } = Astro.props as { lang: Lang };
 const t = getT(lang).about;
 ---
 <Section id="about">
-  <div class="grid gap-12 md:grid-cols-2">
-    <h2 class="text-3xl font-semibold">{t.title}</h2>
-    <div>
-      <div class="space-y-4 text-stone-400">{t.paragraphs.map((p) => <p>{p}</p>)}</div>
-      <p class="mb-4 mt-10 text-xs uppercase tracking-[.12em] text-stone-500">{t.tools}</p>
-      <ul class="flex flex-wrap gap-4">
-        {site.tools.map((tool) => (
-          <li><img src={tool.src} alt={tool.name} title={tool.name} width="48" height="48" loading="lazy" class="h-12 w-12 rounded-xl object-contain" /></li>
-        ))}
-      </ul>
-    </div>
+  <h2 class="mb-12 text-3xl font-semibold">{t.title}</h2>
+  <div class="flex items-start justify-center gap-10 sm:gap-24">
+    <img src="/images-about-me/folder-tool-stack.png" alt="tool-stack" width="220" height="250" loading="lazy"
+         class="h-auto w-36 select-none transition hover:-translate-y-1 sm:w-52" draggable="false" />
+    <img src="/images-about-me/folder-my-skills.png" alt="my-skills" width="220" height="250" loading="lazy"
+         class="h-auto w-36 select-none transition hover:-translate-y-1 sm:w-52" draggable="false" />
   </div>
 </Section>

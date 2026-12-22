@@ -4,7 +4,7 @@ import { getT, path } from '../i18n/utils';
 const { lang } = Astro.props as { lang: Lang };
 const t = getT(lang).hero;
 ---
-<section class="mx-auto max-w-5xl px-6 pb-24 pt-36">
+<section class="mx-auto max-w-5xl px-6 pb-24 pt-32 sm:pt-40">
   <p class="text-xs uppercase tracking-[.12em] text-accent">{t.eyebrow}</p>
   <h1 class="mb-6 mt-4 max-w-[14ch] text-5xl font-bold leading-none sm:text-7xl">{t.title}</h1>
   <p class="mb-9 max-w-[52ch] text-lg text-stone-400">{t.intro}</p>
