@@ -1,0 +1,43 @@
+---
+// Scroll-driven text: words fade in slowly, one after another, while the section scrolls (sticky).
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<section class="reveal-section relative h-[260vh]" aria-label={text}>
+  <div class="sticky top-0 flex h-[100svh] items-center px-6">
+    <p class="reveal mx-auto w-full max-w-5xl text-[clamp(2rem,6vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-white" data-text={text}>{text}</p>
+  </div>
+</section>
+
+<style>
+  .reveal :global(.w) { opacity: 0.12; will-change: opacity; }
+</style>
+
+<script>
+  const sections = document.querySelectorAll<HTMLElement>('.reveal-section');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sections.forEach((sec) => {
+    const el = sec.querySelector<HTMLElement>('.reveal')!;
+    const words = (el.dataset.text ?? '').trim().split(/\s+/);
+    el.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    const spans = [...el.querySelectorAll<HTMLElement>('.w')];
+    if (still) return spans.forEach((s) => (s.style.opacity = '1'));
+    const n = spans.length, tail = 3; // each word fades over ~3 words of progress: soft, overlapping
+    let target = 0, current = 0, raf = 0;
+    const read = () => {
+      const r = sec.getBoundingClientRect();
+      // 0 when the sticky text pins, 1 when it is about to unpin
+      target = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) ));
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const tick = () => {
+      current += (target - current) * 0.07; // ease toward target: smooth and unhurried
+      const lead = current * (n + tail);
+      spans.forEach((s, i) => { s.style.opacity = String(0.12 + 0.88 * Math.min(1, Math.max(0, (lead - i) / tail))); });
+      raf = Math.abs(target - current) > 0.0005 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    read();
+  });
+</script>

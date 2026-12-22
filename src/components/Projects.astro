@@ -1,17 +1,21 @@
 ---
+import { getCollection } from 'astro:content';
 import Section from './Section.astro';
 import ProjectCard from './ProjectCard.astro';
 import type { Lang } from '../i18n/ui';
 import { getT, path } from '../i18n/utils';
 const { lang } = Astro.props as { lang: Lang };
 const t = getT(lang);
+// Each project card opens its own subpage (the case study).
+const projects = (await getCollection('case-studies'))
+  .filter((e) => e.id.startsWith(`${lang}/`) && !e.data.hidden)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 <Section id="projects">
-  <div class="mb-10 flex items-end justify-between">
-    <h2 class="text-3xl font-semibold">{t.projects.title}</h2>
-    <a href={path(lang, '/case-studies')} class="text-sm text-accent hover:underline">{t.projects.more}</a>
-  </div>
+  <h2 class="mb-10 text-3xl font-semibold">{t.projects.title}</h2>
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {t.projectList.map((p) => <ProjectCard {...p} />)}
+    {projects.map((p) => (
+      <ProjectCard title={p.data.title} description={p.data.summary} tags={p.data.tags} href={path(lang, `/case-studies/${p.id.split('/')[1]}`)} image={p.data.cover} />
+    ))}
   </div>
 </Section>

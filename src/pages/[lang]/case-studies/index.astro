@@ -9,7 +9,7 @@ export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const t = getT(lang).cases;
 const entries = (await getCollection('case-studies'))
-  .filter((e) => e.id.startsWith(`${lang}/`))
+  .filter((e) => e.id.startsWith(`${lang}/`) && !e.data.hidden)
   .sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout lang={lang} title={t.title} description={t.blurb}>
@@ -19,7 +19,7 @@ const entries = (await getCollection('case-studies'))
     <p class="mb-14 max-w-[52ch] text-stone-400">{t.blurb}</p>
     <div class="grid gap-6 md:grid-cols-2">
       {entries.map((e) => (
-        <ProjectCard title={e.data.title} description={e.data.summary} tags={[e.data.role, String(e.data.year)]} href={path(lang, `/case-studies/${e.id.split('/')[1]}`)} image={e.data.cover} />
+        <ProjectCard title={e.data.title} description={e.data.summary} tags={e.data.tags} href={path(lang, `/case-studies/${e.id.split('/')[1]}`)} image={e.data.cover} />
       ))}
     </div>
   </div>

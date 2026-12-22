@@ -1,0 +1,35 @@
+---
+// Pill button with a dot; on hover the dot grows to fill the whole pill and the label inverts.
+interface Props { href: string; variant?: 'light' | 'dark'; download?: boolean; external?: boolean; label?: string }
+const { href, variant = 'light', download = false, external = false, label } = Astro.props;
+---
+<a href={href} class={`dot-btn dot-btn--${variant}`} download={download || undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} aria-label={label}>
+  <span class="dot-btn__fill" aria-hidden="true"></span>
+  <span class="dot-btn__text"><slot /></span>
+  <span class="dot-btn__spacer" aria-hidden="true"></span>
+</a>
+
+<style is:global>
+  .dot-btn {
+    --bg: #fafafa; --fg: #010101;
+    position: relative; display: inline-flex; align-items: center; gap: 8px; overflow: hidden;
+    padding: 12px 16px 12px 21px; border-radius: 999px; text-decoration: none; isolation: isolate;
+    background: var(--bg); color: var(--fg);
+    font: 600 17px/1.2 var(--font-sans); letter-spacing: -0.02em; white-space: nowrap;
+    transition: transform .4s cubic-bezier(0.32,0.72,0,1);
+  }
+  .dot-btn--dark { --bg: #010101; --fg: #fafafa; }
+  /* the dot: a full-size layer clipped to a 7px circle, right of the label */
+  .dot-btn__fill {
+    position: absolute; inset: -1px; z-index: -1; background: var(--fg);
+    clip-path: circle(3.5px at calc(100% - 19.5px) 50%);
+    transition: clip-path .6s cubic-bezier(0.32,0.72,0,1);
+  }
+  .dot-btn__text { position: relative; transition: color .35s ease, transform .6s cubic-bezier(0.32,0.72,0,1); }
+  .dot-btn__spacer { width: 7px; flex: none; }
+  .dot-btn:hover .dot-btn__fill, .dot-btn:focus-visible .dot-btn__fill { clip-path: circle(150% at calc(100% - 19.5px) 50%); }
+  .dot-btn:hover .dot-btn__text, .dot-btn:focus-visible .dot-btn__text { color: var(--bg); transform: translateX(5px); }
+  .dot-btn:active { transform: scale(.97); }
+  .dot-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .dot-btn__fill, .dot-btn__text, .dot-btn { transition: none; } }
+</style>

@@ -1,9 +1,76 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/global.css';
+// Standalone 404: static hosting serves this for every unknown URL, so the language
+// is picked on the client (from /en/… or /es/… in the URL, else the browser language).
 ---
-<BaseLayout lang="es" title="404">
-  <div class="mx-auto max-w-5xl px-6 py-32">
-    <h1 class="text-5xl font-bold">404</h1>
-    <p class="mt-4 text-stone-400">Esa página no existe / That page doesn't exist. <a href="/es/" class="text-accent hover:underline">Inicio</a> · <a href="/en/" class="text-accent hover:underline">Home</a></p>
-  </div>
-</BaseLayout>
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Andrea Gastaldi</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f0f10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <script is:inline>
+      (function () {
+        var m = location.pathname.match(/^\/(en|es)(\/|$)/);
+        var l = m ? m[1] : ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es');
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.lang = l;
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="nf">
+      <div class="nf-glow" aria-hidden="true"></div>
+
+      <p class="nf-code" aria-hidden="true">
+        <span>4</span>
+        <img src="/images-about-me/folder-my-skills.png" alt="" width="212" height="236" draggable="false" class="nf-folder" />
+        <span>4</span>
+      </p>
+
+      <h1 class="nf-title">
+        <span data-l="es">Esta página no existe</span>
+        <span data-l="en">This page doesn't exist</span>
+      </h1>
+      <p class="nf-text">
+        <span data-l="es">Puede que el enlace esté roto o que la página haya cambiado de lugar. La carpeta está vacía.</span>
+        <span data-l="en">The link may be broken or the page may have moved. The folder is empty.</span>
+      </p>
+
+      <div class="nf-actions">
+        <span data-l="es"><a class="btn primary" href="/es/">Ir al inicio</a> <a class="btn" href="/es/#projects">Ver proyectos</a></span>
+        <span data-l="en"><a class="btn primary" href="/en/">Go home</a> <a class="btn" href="/en/#projects">View projects</a></span>
+      </div>
+      <p class="nf-code-small">404</p>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  [data-l] { display: none; }
+  html[data-lang="es"] [data-l="es"], html[data-lang="en"] [data-l="en"] { display: inline; }
+
+  .nf { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 24px; overflow: hidden; }
+  .nf-glow { position: absolute; width: min(70vw, 640px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,176,75,.16), transparent); top: 50%; left: 50%; transform: translate(-50%, -62%); pointer-events: none; }
+  .nf-code { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(4px, 2vw, 20px); margin: 0 0 8px;
+    font-size: clamp(7rem, 24vw, 15rem); font-weight: 600; line-height: .9; letter-spacing: -0.06em; color: #f3f1ec; }
+  .nf-code span { display: block; }
+  .nf-folder { width: clamp(88px, 16vw, 168px); height: auto; user-select: none; filter: drop-shadow(0 14px 24px rgba(0,0,0,.4)); animation: nf-float 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes nf-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  .nf-title { position: relative; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; letter-spacing: -0.025em; margin-top: 16px; }
+  .nf-text { position: relative; max-width: 46ch; margin: 14px auto 0; color: #8d8a83; font-size: 1.05rem; line-height: 1.55; }
+  .nf-actions { position: relative; margin-top: 32px; }
+  .nf-actions > span { display: none; }
+  html[data-lang="es"] .nf-actions > [data-l="es"], html[data-lang="en"] .nf-actions > [data-l="en"] { display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; border: 1px solid #2a2a2d; color: #f3f1ec; text-decoration: none; font-weight: 500; transition: transform .35s cubic-bezier(0.32,0.72,0,1), border-color .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: #e8b04b; }
+  .btn.primary { background: #e8b04b; color: #0f0f10; border-color: #e8b04b; font-weight: 600; }
+  .nf-code-small { position: absolute; bottom: 20px; left: 0; right: 0; font-size: 12px; letter-spacing: .2em; color: #3a3a3e; }
+  @media (prefers-reduced-motion: reduce) { .nf-folder { animation: none; } }
+</style>

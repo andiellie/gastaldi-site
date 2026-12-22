@@ -1,15 +1,62 @@
 ---
-interface Props { email: string; label: string; done: string }
-const { email, label, done } = Astro.props;
+interface Props { email: string; label: string; done: string; size?: 'sm' | 'lg' | 'text'; bubble?: string }
+const { email, label, done, size = 'sm', bubble } = Astro.props;
+const cls = size === 'lg'
+  ? 'inline-flex items-center gap-3 text-2xl font-medium text-stone-100 hover:text-accent sm:text-3xl'
+  : size === 'text'
+  ? 'inline-flex items-center gap-2 text-base text-stone-200 hover:text-accent'
+  : 'rounded-full border border-white/15 px-4 py-2 text-sm hover:border-accent hover:text-stone-100';
 ---
-<button type="button" data-copy-email={email} data-done={done} class="rounded-full border border-white/15 px-4 py-2 text-sm transition hover:border-accent hover:text-stone-100">
-  <span data-label aria-live="polite">{label}</span>
-</button>
+<span class="copy-wrap">
+  <button type="button" data-copy-email={email} data-done={done} data-bubble={bubble ? '' : undefined} class={`${cls} transition`}>
+    <span data-label aria-live="polite">{label}</span>
+    {bubble && <span class="copied-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>}
+    {size === 'lg' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>}
+  </button>
+  {bubble && (
+    <span class="copy-bubble" aria-hidden="true">
+      <span class="b b-copy">{bubble}</span>
+      <span class="b b-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg>{done}</span>
+    </span>
+  )}
+</span>
+<style is:global>
+  .copy-wrap { position: relative; display: inline-block; }
+  .copy-bubble {
+    position: absolute; left: 0; top: calc(100% + 12px); white-space: nowrap; pointer-events: none;
+    padding: 9px 14px; border-radius: 999px; background: #e8e7ec; color: #1c1c1e;
+    font: 500 13px/1 var(--font-sans); box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    opacity: 0; transform: translateY(-6px) scale(.96); transform-origin: 20px 0;
+    transition: opacity .6s cubic-bezier(0.32,0.72,0,1), transform .6s cubic-bezier(0.32,0.72,0,1);
+  }
+  .copy-bubble::before { content: ""; position: absolute; left: 18px; top: -4px; width: 10px; height: 10px; background: inherit; rotate: 45deg; border-radius: 2px; }
+  .copy-wrap.tip .copy-bubble, .copy-wrap:hover .copy-bubble, .copy-wrap:focus-within .copy-bubble { opacity: 1; transform: none; }
+  .copy-bubble { display: grid; }
+  /* square mark next to the email: only exists after the click */
+  .copied-mark { display: inline-grid; place-items: center; width: 0; height: 22px; overflow: hidden; border-radius: 7px; background: #e8b04b; color: #111; opacity: 0; transform: scale(.5);
+    transition: width .45s cubic-bezier(0.34,1.25,0.5,1), opacity .3s, transform .45s cubic-bezier(0.34,1.25,0.5,1), margin .45s; margin-left: -8px; }
+  .copy-wrap.done .copied-mark { width: 22px; opacity: 1; transform: none; margin-left: 0; }
+  .copy-bubble .b { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; transition: opacity .35s ease, transform .5s cubic-bezier(0.34,1.25,0.5,1); }
+  .copy-bubble .b-done { opacity: 0; transform: translateY(8px) scale(.9); }
+  .copy-bubble .b-done path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .copy-wrap.done .b-copy { opacity: 0; transform: translateY(-8px) scale(.9); }
+  .copy-wrap.done .b-done { opacity: 1; transform: none; }
+  .copy-wrap.done .b-done path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s .15s ease; }
+  @media (prefers-reduced-motion: reduce) { .copy-bubble { transition: opacity .2s; transform: none; } }
+</style>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
     const label = btn.querySelector('[data-label]')!;
     const original = label.textContent;
+    const wrap = btn.closest('.copy-wrap');
+    const hasBubble = btn.hasAttribute('data-bubble');
     btn.addEventListener('click', async () => {
+      if (hasBubble) {
+        try { await navigator.clipboard.writeText(btn.dataset.copyEmail!); } catch {}
+        wrap?.classList.add('tip', 'done');
+        setTimeout(() => wrap?.classList.remove('done', 'tip'), 2200);
+        return;
+      }
       try {
         await navigator.clipboard.writeText(btn.dataset.copyEmail!);
         label.textContent = btn.dataset.done!;
@@ -19,4 +66,20 @@ const { email, label, done } = Astro.props;
       setTimeout(() => (label.textContent = original), 2000);
     });
   });
+  // Bubble: shows 2s after the footer scrolls into view, hides when it leaves.
+  const wrap = document.querySelector('[data-bubble]')?.closest('.copy-wrap');
+  const footer = wrap?.closest('footer');
+  if (wrap && footer) {
+    let timer = 0;
+    new IntersectionObserver(([e]) => {
+      clearTimeout(timer);
+      if (e.isIntersecting) {
+        timer = window.setTimeout(() => {
+          wrap.classList.add('tip');
+          // fades away on its own unless you hover it
+          timer = window.setTimeout(() => { if (!wrap.classList.contains('done')) wrap.classList.remove('tip'); }, 4500);
+        }, 2000);
+      } else wrap.classList.remove('tip');
+    }, { threshold: 0.4 }).observe(footer);
+  }
 </script>

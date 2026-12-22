@@ -15,9 +15,9 @@ const nav = [
   <div class="mx-auto max-w-5xl px-6 pb-8 pt-20">
     <div class="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
       <div>
-        <p class="text-3xl font-bold uppercase tracking-wider text-stone-100">{site.name}</p>
+        <p class="text-3xl font-semibold tracking-tight text-stone-100">{site.name}</p>
         <p class="mt-4 max-w-[34ch] text-sm">{t.meta.role}</p>
-        <div class="mt-6"><CopyEmail email={site.email} label={t.footer.copy} done={t.footer.copied} /></div>
+        <div class="mt-6"><CopyEmail size="text" email={site.email} label={site.email} done={t.footer.copied} bubble={t.footer.copy} /></div>
       </div>
       <nav aria-label="Footer">
         <p class="mb-4 text-xs uppercase tracking-[.12em] text-stone-500">{t.footer.nav}</p>
@@ -29,13 +29,67 @@ const nav = [
           <li><a href={`mailto:${site.email}`} class="transition hover:text-accent">{site.email}</a></li>
           <li><a href={site.cv[lang]} download class="transition hover:text-accent">{t.footer.cv}</a></li>
           <li><a href={site.linkedin} class="transition hover:text-accent">LinkedIn</a></li>
-          <li><a href={site.instagram} class="transition hover:text-accent">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-stone-500 sm:flex-row">
       <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
-      <a href="#main" class="transition hover:text-accent">{t.footer.top}</a>
+      <a href="#" data-top-slot data-to-top class="to-top-slot transition hover:text-accent">{t.footer.top}</a>
     </div>
   </div>
 </footer>
+
+<!-- Floating "back to top": appears after 50% of the page, stuck to the right edge rotated 180°;
+     when the footer arrives it hands over to the link inside the footer. -->
+<a href="#" data-to-top data-float aria-label={t.footer.top} class="to-top-float" aria-hidden="true" tabindex="-1">
+  <span>{t.footer.top.replace(' ↑', '')}</span><span class="arrow">↓</span>
+</a>
+
+<style is:global>
+  .to-top-float {
+    position: fixed; z-index: 40; right: 0; top: 50%;
+    writing-mode: vertical-rl; rotate: 180deg; translate: 110% -50%;
+    display: inline-flex; align-items: center; gap: 8px; padding: 18px 10px;
+    background: rgba(232,231,236,.94); color: #1c1c1e; text-decoration: none;
+    font: 500 13px/1 var(--font-sans); letter-spacing: .02em;
+    border-radius: 0 14px 14px 0;           /* after the 180° turn: rounded on the page side */
+    box-shadow: 0 6px 24px rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none;
+    transition: translate .6s cubic-bezier(0.32,0.72,0,1), opacity .3s;
+  }
+  .to-top-float .arrow { writing-mode: horizontal-tb; display: inline-block; rotate: 0deg; }
+  .to-top-float.show { translate: 0 -50%; opacity: 1; pointer-events: auto; }
+  .to-top-float:hover { background: #fff; }
+  .to-top-slot.settle { animation: settle .7s cubic-bezier(0.32,0.72,0,1); }
+  @keyframes settle { from { opacity: 0; transform: translateX(48px) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .to-top-float { transition: none; } .to-top-slot.settle { animation: none; } }
+</style>
+
+<script>
+  const float = document.querySelector<HTMLElement>('[data-float]')!;
+  const slot = document.querySelector<HTMLElement>('[data-top-slot]')!;
+  let slotVisible = false;
+
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const past50 = max > 0 && scrollY / max >= 0.5;
+    const on = past50 && !slotVisible;
+    float.classList.toggle('show', on);
+    float.toggleAttribute('aria-hidden', !on);
+    float.tabIndex = on ? 0 : -1;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+
+  new IntersectionObserver(([e]) => {
+    const was = slotVisible;
+    slotVisible = e.isIntersecting;
+    if (slotVisible && !was) { slot.classList.remove('settle'); void slot.offsetWidth; slot.classList.add('settle'); }
+    update();
+  }, { threshold: 0.9 }).observe(slot);
+
+  document.querySelectorAll<HTMLElement>('[data-to-top]').forEach((a) =>
+    a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); })
+  );
+  update();
+</script>

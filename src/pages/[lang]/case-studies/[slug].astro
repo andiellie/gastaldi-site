@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
 import { getT, path } from '../../../i18n/utils';
 import type { Lang } from '../../../i18n/ui';
 
@@ -14,13 +15,125 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = getT(lang).cases;
 const { entry } = Astro.props;
+const d = entry.data;
 const { Content } = await render(entry);
+const related = (await getCollection('case-studies'))
+  .filter((e) => e.id.startsWith(`${lang}/`) && e.id !== entry.id && !e.data.hidden)
+  .sort((a, b) => a.data.order - b.data.order);
+const hasHover = !!d.liveUrl || d.hoverCard;
+const cells = [
+  { label: t.client, value: d.client, hover: true },
+  { label: t.role, value: d.role },
+  { label: t.duration, value: d.duration },
+  ...(d.scope ? [{ label: t.scope, value: d.scope }] : []),
+];
 ---
-<BaseLayout lang={lang} title={entry.data.title} description={entry.data.summary}>
-  <article class="mx-auto max-w-3xl px-6 py-20">
-    <a href={path(lang, '/case-studies')} class="text-sm text-stone-400 hover:text-stone-100">{t.backList}</a>
-    <p class="mt-8 text-xs uppercase tracking-[.12em] text-accent">{entry.data.role} · {entry.data.year}</p>
-    <h1 class="mb-10 mt-3 text-4xl font-bold sm:text-6xl">{entry.data.title}</h1>
-    <div class="prose prose-invert prose-headings:font-semibold prose-a:text-accent max-w-none"><Content /></div>
-  </article>
+<BaseLayout lang={lang} title={d.title} description={d.summary}>
+  <div class="cs">
+    <article class="cs-col">
+      <h1>{d.title}</h1>
+      <p class="cs-lead">{d.summary}</p>
+
+      <div class="cs-card">
+        {cells.map((c, i) => (
+          <>
+            {i > 0 && <span class="cs-div" aria-hidden="true"></span>}
+            <div class="cs-cell">
+              <p class="cs-label">{c.label}</p>
+              <p class="cs-value">
+                {c.hover && hasHover ? (
+                  <span class="client">
+                    <button type="button" aria-describedby="live-card">{c.value}</button>
+                    <span id="live-card" role="tooltip" class="live-card">
+                      {d.liveUrl
+                        ? <a href={d.liveUrl} target="_blank" rel="noopener noreferrer">{t.live}</a>
+                        : <span>{t.soon}</span>}
+                    </span>
+                  </span>
+                ) : c.value}
+              </p>
+            </div>
+          </>
+        ))}
+      </div>
+
+      <div class="cs-body"><Content /></div>
+
+      {d.figma && (
+        <section class="cs-body">
+          <h3>{t.prototype}</h3>
+          <div class="cs-proto"><iframe src={d.figma} title={`${d.title}: ${t.prototype}`} loading="lazy" allowfullscreen></iframe></div>
+        </section>
+      )}
+    </article>
+
+    {related.length > 0 && (
+      <section class="cs-col cs-related">
+        <h3>{t.related}</h3>
+        <div class="cs-related-grid">
+          {related.map((e) => (
+            <ProjectCard light title={e.data.title} description={e.data.summary} tags={e.data.tags} href={path(lang, `/case-studies/${e.id.split('/')[1]}`)} image={e.data.cover} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
 </BaseLayout>
+
+
+<style is:global>
+  /* Case-study pages follow the original portfolio: white page, 880px column, Inter. */
+  .cs { background: #fff; color: #050505; --nav-h: 60px; padding: calc(var(--nav-h) + 234px) 0 120px; font-family: "Inter", var(--font-sans); }
+  .cs-col { width: min(880px, 100% - 48px); margin-inline: auto; }
+  .cs h1 { font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #050505; font-family: inherit; }
+  .cs-lead { margin-top: 16px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; color: rgba(5,5,5,.7); }
+
+  .cs-card { display: flex; align-items: center; justify-content: space-between; gap: 0; margin-top: 12px; padding: 115px 32px; background: #fafafa; border-radius: 16px; }
+  .cs-cell { flex: 1 0 0; width: 1px; display: flex; flex-direction: column; gap: 6px; }
+  .cs-label { font-size: 16px; line-height: 1.4; letter-spacing: -0.03em; opacity: .7; }
+  .cs-value { font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: -0.03em; }
+  .cs-div { flex: 1 0 0; max-width: 90px; width: 1px; height: 90px; max-height: 90px; position: relative; }
+  .cs-div::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(5,5,5,.1); }
+
+  .cs-body { margin-top: 24px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; }
+  .cs-body h2, .cs-body h3 { font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; color: #171717; margin: 56px 0 20px; font-family: inherit; }
+  .cs-body h4 { font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin: 32px 0 12px; }
+  .cs-body p { margin: 0 0 20px; }
+  .cs-body strong { font-weight: 600; }
+  .cs-body ul, .cs-body ol { margin: 0 0 20px; padding-left: 28px; }
+  .cs-body ul { list-style: disc; } .cs-body ol { list-style: decimal; }
+  .cs-body li { margin: 0; padding-left: 4px; } .cs-body li + li { margin-top: 2px; }
+  .cs-body a { color: #0099ff; text-decoration: underline; }
+  .cs-body img { display: block; width: 100%; height: auto; margin: 40px 0; border-radius: 16px; }
+  .cs-body p > img:only-child { margin: 0; }
+  .cs-body p:has(> img:only-child) { margin: 40px 0; }
+  /* MacBook mockup: screen image sits under the transparent frame PNG */
+  .cs-body .mac { position: relative; width: 100%; aspect-ratio: 2048 / 1331; margin: 40px 0; }
+  .cs-body .mac img { margin: 0; border-radius: 0; position: absolute; }
+  .cs-body .mac .mac-screen { left: 11.7%; right: 11.7%; top: 11.7%; bottom: 11.7%; width: 76.6%; height: 76.6%; object-fit: cover; }
+  .cs-body .mac .mac-frame { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cs-proto { aspect-ratio: 600 / 400; width: 100%; overflow: hidden; border-radius: 16px; border: 1px solid rgba(0,0,0,.1); }
+  .cs-proto iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .cs-related { margin-top: 96px; }
+  .cs-related h3 { font-size: 36px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; margin-bottom: 28px; font-family: inherit; }
+  .cs-related-grid { display: grid; gap: 24px; }
+  @media (min-width: 810px) { .cs-related-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* Client hover card */
+  .client { position: relative; display: inline-block; }
+  .client button { cursor: pointer; font: inherit; letter-spacing: inherit; text-decoration: underline dotted; text-underline-offset: 5px; text-decoration-color: rgba(5,5,5,.4); }
+  .live-card { position: absolute; left: 0; top: calc(100% + 10px); z-index: 20; white-space: nowrap; padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;
+    background: #111; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .2s, transform .35s cubic-bezier(0.32,0.72,0,1); }
+  .live-card a { color: #fff; font-weight: 600; text-decoration: none; }
+  .live-card a:hover { text-decoration: underline; }
+  .client:hover .live-card, .client:focus-within .live-card { opacity: 1; transform: none; pointer-events: auto; }
+
+  @media (max-width: 1199px) { .cs h1 { font-size: 64px; } .cs-col { width: min(746px, 100% - 48px); } }
+  @media (max-width: 809px) {
+    .cs { padding: 140px 0 80px; } .cs h1 { font-size: 44px; } .cs-col { width: min(358px, 100% - 32px); }
+    .cs-body h2, .cs-body h3 { font-size: 28px; }
+    .cs-card { flex-wrap: wrap; row-gap: 28px; padding: 36px 24px; } .cs-div { display: none; } .cs-cell { flex: 1 1 40%; }
+  }
+</style>

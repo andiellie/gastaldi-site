@@ -1,0 +1,90 @@
+---
+// macOS folder image with items tucked behind it. Hover / click / Enter: they spill out above.
+interface Props { src: string; alt: string; ratio: string; clip: string; variant: 'icons' | 'pills'; icons?: readonly { name: string; src: string }[]; pills?: readonly string[] }
+const { src, alt, ratio, clip, variant, icons = [], pills = [] } = Astro.props;
+
+// Coordinates are in "folder px": the PNG is 212px wide, origin = image top-left.
+// c* = tucked behind the folder (peeking over the top edge), e* = spilled out above it.
+const iconSlots = [
+  { cx: 112, cy: 50, ex: 36,  ey: -26,  r: -16, er: -20 },
+  { cx: 132, cy: 46, ex: 72,  ey: -64,  r: -8,  er: -10 },
+  { cx: 152, cy: 44, ex: 106, ey: -78,  r: 0,   er: 0 },
+  { cx: 172, cy: 46, ex: 140, ey: -64,  r: 8,   er: 10 },
+  { cx: 190, cy: 50, ex: 176, ey: -26,  r: 16,  er: 20 },
+];
+const pillSlots = [
+  // Expanded layout = three rows of two pills; row widths were measured so nothing overlaps (even on hover).
+  { cx: 116, cy: 40, ex: 40,  ey: -100,  r: -12, er: -2.5 },
+  { cx: 140, cy: 36, ex: 148, ey: -100,  r: -6,  er: 2.5 },
+  { cx: 164, cy: 38, ex: 44,  ey: -150, r: 0,   er: 2.5 },
+  { cx: 182, cy: 36, ex: 185, ey: -150, r: 6,   er: -2.5 },
+  { cx: 128, cy: 42, ex: 19,  ey: -200, r: 10,  er: -2.5 },
+  { cx: 166, cy: 40, ex: 181, ey: -200, r: 14,  er: 2.5 },
+  { cx: 150, cy: 44, ex: 106, ey: -50,  r: 4,   er: 0 },
+];
+const pillColors = ['#fff3a3', '#ffd1e8', '#cde9ff', '#ddf5c2', '#e6daff', '#ffddc2'];
+---
+<div class="stage" style={`--top:${variant === 'pills' ? 255 : 115}px`}>
+  <div class="folder" data-folder tabindex="0" role="button" aria-expanded="false" aria-label={alt} style={`--ratio:${ratio};--clip:${clip}`}>
+    <img class="back" src={src} alt="" draggable="false" />
+    <div class="items" aria-hidden="true">
+      {variant === 'icons' && icons.map((ic, i) => {
+        const s = iconSlots[i % iconSlots.length];
+        return <img src={ic.src} alt="" class="item icon" loading="lazy" draggable="false"
+          style={`--cx:${s.cx};--cy:${s.cy};--ex:${s.ex};--ey:${s.ey};--r:${s.r}deg;--er:${s.er}deg;--i:${i}`} />;
+      })}
+      {variant === 'pills' && pills.map((p, i) => {
+        const s = pillSlots[i % pillSlots.length];
+        return <span class="item pill" style={`--cx:${s.cx};--cy:${s.cy};--ex:${s.ex};--ey:${s.ey};--r:${s.r}deg;--er:${s.er}deg;--i:${i};--bgp:${pillColors[i % pillColors.length]}`}>{p}</span>;
+      })}
+    </div>
+    <img class="front" src={src} alt="" draggable="false" />
+  </div>
+</div>
+
+<style>
+  .stage { position: relative; width: 100%; padding-top: var(--top, 150px); }
+  .folder {
+    --ease: cubic-bezier(0.34, 1.25, 0.5, 1);
+    --u: 0.4717cqw;               /* 1 folder px (PNG is 212px wide) */
+    --k: 1;
+    position: relative; container-type: inline-size; width: 100%; aspect-ratio: var(--ratio);
+    cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+  }
+  .folder:focus-visible { outline: 2px solid #0a84ff; outline-offset: 4px; border-radius: 16px; }
+  .back, .front { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+  .back { z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
+  /* Front copy shows only the front panel, so items sit *inside* the folder pocket. */
+  .front { z-index: 3; clip-path: inset(var(--clip) 0 0 0); }
+  .items { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .item {
+    position: absolute; left: 0; top: 0; will-change: transform;
+    transform: translate(calc(var(--cx) * var(--u)), calc(var(--cy) * var(--u))) translate(-50%, -50%) rotate(var(--r));
+    transition: transform 650ms var(--ease) calc(var(--i) * 35ms);
+  }
+  .icon { width: calc(58 * var(--u)); height: calc(58 * var(--u)); border-radius: 27%; object-fit: contain; background: #000; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+  .pill { padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: 999px; background: var(--bgp); color: #1a1a1a; white-space: nowrap; font-size: calc(15 * var(--u)); line-height: 1.3; font-weight: 500; }
+
+  .folder[aria-expanded="true"] .item {
+    transform: translate(calc(var(--ex) * var(--u) * var(--k)), calc(var(--ey) * var(--u) * var(--k))) translate(-50%, -50%) rotate(var(--er)) scale(var(--s, 1));
+  }
+  /* Hover opens it too, and spreads further than the click state. */
+  @media (hover: hover) {
+    .folder:hover { --k: 1.18; --s: 1.06; }
+    .folder:hover .item {
+      transform: translate(calc(var(--ex) * var(--u) * var(--k)), calc(var(--ey) * var(--u) * var(--k))) translate(-50%, -50%) rotate(calc(var(--er) * 1.3)) scale(var(--s, 1));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-folder]').forEach((f) => {
+    const toggle = () => f.setAttribute('aria-expanded', String(f.getAttribute('aria-expanded') !== 'true'));
+    f.addEventListener('click', toggle);
+    f.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      if (e.key === 'Escape') f.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
