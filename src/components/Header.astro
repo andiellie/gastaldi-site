@@ -1,30 +1,55 @@
 ---
-import { site, type Lang } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 import { getT, path, langs, switchPath } from '../i18n/utils';
 const { lang } = Astro.props as { lang: Lang };
 const t = getT(lang);
+const pathname = Astro.url.pathname;
+const onCases = pathname.includes('/case-studies');
 const nav = [
-  { label: t.nav.about, href: path(lang, '/#about') },
-  { label: t.nav.projects, href: path(lang, '/#projects') },
-  { label: t.nav.cases, href: path(lang, '/case-studies') },
-  { label: t.nav.contact, href: path(lang, '/#contact') },
+  { label: t.nav.about, href: path(lang, '/#about'), id: 'about' },
+  { label: t.nav.projects, href: path(lang, '/#projects'), id: 'projects' },
+  { label: t.nav.cases, href: path(lang, '/case-studies'), id: 'cases' },
+  { label: t.nav.contact, href: path(lang, '/#contact'), id: 'contact' },
 ];
+const base = 'whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-medium transition-colors sm:px-[22px] sm:py-3 sm:text-[17px]';
+const on = 'bg-[#1c1c1e] text-white';
+const off = 'text-[#1c1c1e] hover:bg-black/5';
 ---
 <header class="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3">
-  <nav aria-label="Main" class="pointer-events-auto flex h-12 max-w-full items-center gap-1 rounded-full border border-white/10 bg-ink/70 p-1.5 shadow-lg shadow-black/30 backdrop-blur-xl">
-    <a href={path(lang, '/')} aria-label={site.name} class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-ink">G</a>
-
+  <nav aria-label="Main" class="pointer-events-auto flex max-w-full items-center overflow-x-auto rounded-full bg-[#e8e7ec] p-1.5 shadow-lg shadow-black/30 [scrollbar-width:none] sm:p-2">
     <ul class="flex items-center">
       {nav.map((i) => (
-        <li><a href={i.href} class="block whitespace-nowrap rounded-full px-2.5 py-2 text-xs text-stone-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:text-sm">{i.label}</a></li>
+        <li><a href={i.href} data-nav={i.id} aria-current={onCases && i.id === 'cases' ? 'page' : undefined}
+               class={`${base} ${onCases && i.id === 'cases' ? on : off}`} data-on={on} data-off={off}>{i.label}</a></li>
       ))}
     </ul>
-
-    <div class="ml-1 flex shrink-0 items-center rounded-full bg-white/5 p-0.5 text-[11px] sm:text-xs" role="group" aria-label="Language">
+    <div class="ml-1 flex shrink-0 items-center border-l border-black/10 pl-1 sm:ml-2 sm:pl-2" role="group" aria-label="Language">
       {langs.map((l) => (
-        <a href={switchPath(Astro.url.pathname, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
-           class={`rounded-full px-2.5 py-1.5 font-medium uppercase transition ${l === lang ? 'bg-white text-ink' : 'text-stone-400 hover:text-white'}`}>{l}</a>
+        <a href={switchPath(pathname, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+           class={`rounded-full px-2.5 py-2 text-[12px] font-semibold uppercase transition-colors sm:px-3 sm:text-[14px] ${l === lang ? 'underline decoration-2 underline-offset-4 text-[#1c1c1e]' : 'text-[#1c1c1e]/55 hover:text-[#1c1c1e]'}`}>{l}</a>
       ))}
     </div>
   </nav>
 </header>
+<script>
+  // Highlight the pill that matches the section in view (home page only).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const sections = ['about', 'projects', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+  if (sections.length && !location.pathname.includes('/case-studies')) {
+    const set = (id: string | null) =>
+      links.forEach((a) => {
+        const active = a.dataset.nav === id;
+        const [on, off] = [a.dataset.on!.split(' '), a.dataset.off!.split(' ')];
+        a.classList.remove(...(active ? off : on));
+        a.classList.add(...(active ? on : off));
+      });
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && set(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((s) => io.observe(s));
+    addEventListener('scroll', () => scrollY < 200 && set(null), { passive: true });
+  }
+</script>

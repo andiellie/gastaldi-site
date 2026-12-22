@@ -20,7 +20,7 @@ export const site = {
 export const ui = {
   es: {
     meta: { role: 'Diseñadora UI/UX y Desarrolladora Web', description: 'Portafolio de Andrea Gastaldi: proyectos, casos de estudio y contacto.' },
-    nav: { about: 'Sobre mí', projects: 'Proyectos', cases: 'Casos de estudio', contact: 'Contacto' },
+    nav: { about: 'Sobre mí', projects: 'Proyectos', cases: 'Casos', contact: 'Contacto' },
     hero: {
       eyebrow: 'Diseño UI/UX · Desarrollo web',
       title: 'Diseño cosas que la gente recuerda.',
