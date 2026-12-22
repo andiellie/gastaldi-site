@@ -1,0 +1,10 @@
+---
+import CopyEmail from './CopyEmail.astro';
+import { site } from '../data/site';
+---
+<footer class="border-t border-line py-8">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-stone-400 sm:flex-row">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <CopyEmail email={site.email} />
+  </div>
+</footer>

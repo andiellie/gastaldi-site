@@ -1,0 +1,14 @@
+---
+import type { Project } from '../data/projects';
+const { title, description, tags, href, image } = Astro.props as Project;
+---
+<a href={href} class="block overflow-hidden rounded-2xl border border-line bg-card transition hover:-translate-y-1 hover:border-accent">
+  {image
+    ? <img src={image} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+    : <div class="aspect-[4/3] bg-gradient-to-br from-line to-neutral-900" aria-hidden="true"></div>}
+  <div class="p-5">
+    <h3 class="mb-1 font-semibold">{title}</h3>
+    <p class="text-sm text-stone-400">{description}</p>
+    <p class="mt-3 text-xs text-accent">{tags.join(' · ')}</p>
+  </div>
+</a>

@@ -1,0 +1,7 @@
+---
+interface Props { id?: string; class?: string }
+const { id, class: cls = '' } = Astro.props;
+---
+<section id={id} class={`border-t border-line py-20 ${cls}`}>
+  <div class="mx-auto max-w-5xl px-6"><slot /></div>
+</section>

@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+---
+<header class="sticky top-0 z-10 border-b border-line bg-ink/85 backdrop-blur">
+  <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6" aria-label="Main">
+    <a href="/" class="font-bold uppercase tracking-wider">{site.name}</a>
+    <ul class="flex gap-5 text-sm text-stone-400 sm:gap-8">
+      {site.nav.map((i) => <li><a href={i.href} class="transition hover:text-stone-100">{i.label}</a></li>)}
+    </ul>
+  </nav>
+</header>

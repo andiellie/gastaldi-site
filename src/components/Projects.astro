@@ -1,0 +1,14 @@
+---
+import Section from './Section.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+---
+<Section id="projects">
+  <div class="mb-10 flex items-end justify-between">
+    <h2 class="text-3xl font-semibold">Projects</h2>
+    <a href="/case-studies" class="text-sm text-accent hover:underline">Deep dives →</a>
+  </div>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((p) => <ProjectCard {...p} />)}
+  </div>
+</Section>
