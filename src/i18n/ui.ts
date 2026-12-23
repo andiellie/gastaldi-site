@@ -29,6 +29,7 @@ export const ui = {
       cta2: 'Leer casos de estudio',
     },
     about: {
+      bio: 'Más de 6 años dedicándome al diseño, con 3 años de experiencia en diseño UI/UX y web, y dominio de front-end. Mi enfoque es visual: cuido cada detalle para que se pueda construir.',
       title: 'Sobre mí',
       paragraphs: [
         'Dos o tres frases sobre tu trayectoria y lo que mueve tu trabajo.',
@@ -62,6 +63,7 @@ export const ui = {
       cta2: 'Read case studies',
     },
     about: {
+      bio: 'More than 6 years working as a designer, with 3 years of experience in UI/UX and web design and strong front-end skills. My approach is visual: I care about every detail so it can be built.',
       title: 'About me',
       paragraphs: [
         'Two or three sentences about your background and what drives your work.',
