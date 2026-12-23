@@ -2,9 +2,9 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-ink: #0f0f10;
-  --color-card: #18181a;
-  --color-line: #2a2a2d;
+  --color-ink: #08080a;
+  --color-card: #121214;
+  --color-line: #26262a;
   --color-accent: #e8b04b;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
