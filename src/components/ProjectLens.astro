@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import FocusLens from './react/FocusLens.jsx';
+import type { Lang } from '../i18n/ui';
+import { getT, path } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = getT(lang);
+// Each project card opens its own subpage (the case study).
+const projects = (await getCollection('case-studies'))
+  .filter((e) => e.id.startsWith(`${lang}/`) && !e.data.hidden)
+  .filter((e) => e.data.cover)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+<Section id="projects">
+  <h2 class="mb-10 text-3xl font-semibold">{t.projects.title}</h2>
+  <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((p) => (
+      <article class="group/card flex flex-col items-center">
+        <FocusLens client:visible src={p.data.cover} alt={p.data.title} width={420} aspectRatio="3 / 4" zoom={2.4} diameter={150} showBadge={false} />
+        <a href={path(lang, `/case-studies/${p.id.split('/')[1]}`)} class="mt-4 text-center opacity-0 transition duration-300 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:opacity-100 translate-y-1 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+          <h3 class="text-lg font-semibold text-stone-100">{p.data.title}</h3>
+          <p class="mt-1 text-xs text-accent">{p.data.tags.join(' · ')}</p>
+        </a>
+      </article>
+    ))}
+  </div>
+</Section>
