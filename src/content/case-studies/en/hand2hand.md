@@ -1,10 +1,12 @@
 ---
 title: Hand2Hand
-summary: "H2H is a native Android (Kotlin) platform specialized in C2C commerce. Optimized for smooth performance, it connects users to buy and sell products quickly, safely and efficiently, making the most of mobile hardware for a superior user experience."
+tagline: "Making peer-to-peer commerce safer, simpler and more transparent."
+summary: "I designed a native marketplace app that turns chat chaos into a transparent, secure auction."
 client: H2H
 role: UI UX Design Lead
 duration: 12 weeks
 scope: High-traffic e-commerce
+team: 5 designers
 tags: ["E-commerce", "Mobile App", "Android"]
 order: 1
 heroSlot: true      # reserva espacio para la foto principal; cuando la tengas: heroImage: /case-studies/hand2hand/portada.webp
@@ -14,38 +16,68 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 ## Overview
 
-In Latin America, selling what we no longer use is an economic need, not just an ecological choice, and today every deal with a stranger feels like a gamble. According to Statista, 54% of Mexicans bought second-hand items between July 2022 and June 2023.
+**Problem context.** Today, selling what we no longer use is an economic need, but it happens in improvised chats with no guarantees. Sellers receive 5 to 15 conversations for a single product, with the same questions repeated and offers lost between messages, and buyers can’t tell whether a stranger can be trusted. According to the eBay Consumer Barometer (November 2025), 64% of Mexicans would buy used items if the price and condition inspire trust: the demand is there, what’s missing is order and safety.
 
-**Core problem.** Buying and selling second-hand between people is exhausting and unsafe. When you list an item, messages pile in all at once with no order: 5 to 15 open chats for a single product, the same questions asked again and again, and offers lost between conversations. There is no place to see who the serious buyer is or where each deal stands, so replying becomes a full-time job and sales are lost to sheer exhaustion.
+**Product introduction.** H2H is a native Android app for person-to-person trading: an auction with the closeness of Facebook Marketplace and the safety of an escrow. The market sets the price in public, every user validates their identity and the payment is held inside the app until the buyer confirms delivery.
 
-**Product analogy.** H2H is an eBay auction with the closeness of Facebook Marketplace and the safety of an escrow: the market sets the price in public, the deal stays between people, and the money is held until the buyer confirms delivery.
-
-**Scope.** A native Android (Kotlin) app for person-to-person trading: one account that switches between buyer and seller, direct sales and auctions with real-time countdowns, identity validation, payments held inside the app, messages grouped by purchase and sale, and the “My Sales” and “My Purchases” views. I led the UI UX design for 12 weeks, from research to prototype.
+**My contribution.** I led the design team alongside 5 other designers for 12 weeks. I collaborated across several stages, starting with the competitive audit, and we rotated roles according to each person’s skills; I focused on defining flows and prototyping. My design goal was to bring order and trust back to peer-to-peer trading: selling shouldn’t feel like a full-time job, nor buying like a gamble.
 
 ## The challenge
 
-**The Seller's Ordeal (UX Pain Points):**
+**The seller’s ordeal (UX pain points):**
 
-- **Chat Chaos:** The average seller on Facebook Marketplace handles 5 to 15 simultaneous chats for a single item. 40% of sales are lost due to a lack of clear information or negotiation fatigue.
-- **The Haggling "Ghost":** 60% of interested buyers open the conversation with an absurdly low "base price," wearing down the seller's patience.
-- **Critical Insecurity:** In Mexico and Argentina, online buying and selling scams rose 21% in 2024. The most common methods: fake payment receipts (Oxxo/transfers) and theft at the handover point.
-- **Flow Validation:** During testing, we found that users confused direct-sale products with auctions.
-- **Iteration:** Clear color labels (Red for "Ends in" and Green for "Sale") and real-time visual countdowns were added to the product cards to create urgency and clarity.
+- **Chat chaos:** The average seller on Facebook Marketplace handles 5 to 15 simultaneous chats for a single item. 40% of sales are lost due to a lack of clear information or negotiation fatigue.
+- **The haggling “ghost”:** 60% of interested buyers open the conversation with an absurdly low “base price,” wearing down the seller’s patience.
+- **Critical insecurity:** In Mexico and Argentina, online buying and selling scams rose 21% in 2024. The most common methods: fake payment receipts (Oxxo/transfers) and theft at the handover point.
+
+## The defining design decision
+
+All three problems shared a root cause: price and terms were negotiated in private, person by person, with no rules and no witnesses. We decided to move that negotiation to a public space with a time limit: the transparent auction.
+
+- **Less noise:** instead of 20 people asking “what’s the lowest you’ll take?”, the market sets the real value in public.
+- **No private haggling:** the price is formed by visible offers, not absurd “base prices.”
+- **More trust:** zero anonymity and clear rules for both sides.
+
+It was a bet with a risk: people confusing auctions with direct sales. We found out while testing the prototype and solved it in the design (see Process).
+
+## Process
+
+We started from the real problems of buying and selling between people and narrowed down to a solution that could be tested and built on Android.
+
+**Research.** We ran a competitive audit and mapped the pain points of sellers and buyers: chat chaos, haggling and scams. Those three findings set what the app had to solve first.
+
+**Definition and design.** We rotated roles according to each person’s skills, and I focused on defining flows and prototyping. We designed the app around a single account that switches between buyer and seller, a palette of violets and whites that conveys trust, and an interactive Figma prototype to walk through the complete flows.
+
+**Testing and iteration.** When testing the prototype, users confused direct sales with auctions. We solved it with color labels (red for “Ends in”, green for “Sale”) and real-time countdowns on every product card.
+
+**What we learned.** Simplicity beats excessive functionality: what helped sellers most was order, not more features. That’s why we grouped messages by “Purchase” and “Sale”.
+
+## The solution: the transparent auction
+
+This is how H2H works:
+
+- **If you sell,** you list your item as a direct sale or an auction and see the offers in one place, instead of dozens of chats.
+- **If you buy,** you know who is selling (identity validated with INE/DNI) and how long the auction has left.
+- **You always know what you’re looking at:** color labels and real-time countdowns tell a sale from an auction.
+- **You pay inside the app:** no cash is handled, even for in-person handovers. The item is paid for in advance and the money is held until you confirm you received it.
+- **If something goes wrong,** you can request a refund or call technical support to clear up your doubts.
+- **Everything in order:** one account switches between buyer and seller, messages are grouped by “Purchase” and “Sale”, and “My Sales” and “My Purchases” keep your history.
 
 <img src="/case-studies/hand2hand/h2h-2.gif" alt="Hand2Hand: app flow" width="1296" height="1296" loading="lazy" decoding="async">
 
 <img src="/case-studies/hand2hand/h2h-3.webp" alt="Hand2Hand: app screenshot" width="1302" height="2438" loading="lazy" decoding="async">
 
-## Our Solution: The Transparent Auction
-
-- **We removed the noise:** Instead of 20 people asking "what's the lowest you'll take?", the auction lets the market set the real value in public.
-- **Superior Security:** Zero anonymity. ID validation (INE/DNI) and in-app payment held until the buyer confirms receipt.
-- **Digital-only payments inside the platform:** No cash is handled, even for in-person handovers arranged between buyer and seller. The item must always be paid for in advance, which prevents fraud and scams. If the buyer is not satisfied they can request a refund, and they can always call technical support to clear up any doubts.
-
 <img src="/case-studies/hand2hand/h2h-4.gif" alt="Hand2Hand: app demo" width="1440" height="1080" loading="lazy" decoding="async">
 
 ## The results
 
-- **Adaptive Interface:** The app lets users switch roles (Buyer/Seller) while keeping a clean aesthetic, with a palette of violets and whites that conveys modernity and trust.
-- We achieved a platform where 100% of transactions are traceable. The "My Sales" and "My Purchases" sections give professional administrative control to users who sell on a recurring basis.
-- **Lesson learned:** Simplicity beats excessive functionality. Grouping messages by "Purchase" and "Sale" (as seen in the Messaging screenshot) cut seller response time by 40%.
+**Implemented features**
+
+- **Adaptive interface:** role switching between buyer and seller with a clean look in violets and whites.
+- **Traceable transactions:** 100% of operations are recorded in “My Sales” and “My Purchases”, with administrative control for recurring sellers.
+- **Built-in trust:** identity validation and payments held inside the app.
+- **Clarity in the catalog:** color labels and real-time countdowns.
+
+**Verified metrics**
+
+- **−40% in seller response time** after grouping messages by “Purchase” and “Sale”.

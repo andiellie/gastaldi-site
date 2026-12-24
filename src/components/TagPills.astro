@@ -3,12 +3,26 @@
 interface Props { tags: readonly string[]; size?: 'sm' | 'md'; center?: boolean }
 const { tags, size = 'md', center = false } = Astro.props;
 const colors = ['#cde9ff', '#ddf5c2', '#e6daff', '#ffddc2', '#fff3a3', '#ffd1e8'];
+// Color fixed per tag name (same tag = same color on every case study, ES and EN).
+const colorOf: Record<string, number> = {
+  'e-commerce': 2, 'mobile app': 0, 'android': 1,
+  'ui ux': 3, 'diseño ui ux': 3, 'ui ux design': 3,
+  'diseño web': 4, 'web design': 4,
+  'programación': 5, 'programming': 5, 'front end': 1,
+  'proyecto de código libre': 0, 'open source project': 0,
+};
+const pick = (tag: string) => {
+  const k = tag.trim().toLowerCase();
+  if (k in colorOf) return colors[colorOf[k]];
+  let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return colors[h % colors.length];
+};
 const tilt = [-2.2, 1.6, -1.4, 2.4, -1.8, 1.2];
 const sizing = size === 'sm' ? 'px-4 py-2 text-sm rounded-[16px]' : 'px-6 py-3.5 text-lg rounded-[24px]';
 ---
 <ul data-tags class={`tags flex flex-wrap gap-3 ${size === 'md' ? 'py-2' : ''} ${center ? 'justify-center' : ''}`} aria-label="Tags">
   {tags.map((tag, i) => (
-    <li class={`tag cursor-default font-medium lowercase leading-snug tracking-[-0.01em] text-[#111] [rotate:var(--r)] transition-[rotate,scale,translate] duration-[450ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] hover:[rotate:0deg] hover:scale-110 hover:-translate-y-1 motion-reduce:transition-none ${sizing}`} style={`background:${colors[i % colors.length]};--r:${tilt[i % tilt.length]}deg;--d:${i * 110}ms`}>{tag}</li>
+    <li class={`tag cursor-default font-medium lowercase leading-snug tracking-[-0.01em] text-[#111] [rotate:var(--r)] transition-[rotate,scale,translate] duration-[450ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] hover:[rotate:0deg] hover:scale-110 hover:-translate-y-1 motion-reduce:transition-none ${sizing}`} style={`background:${pick(tag)};--r:${tilt[i % tilt.length]}deg;--d:${i * 110}ms`}>{tag}</li>
   ))}
 </ul>
 

@@ -1,10 +1,12 @@
 ---
 title: Hand2Hand
-summary: "H2H es una plataforma nativa para Android (Kotlin) especializada en el comercio C2C. Optimizada para ofrecer un rendimiento fluido, conecta a usuarios para la compra y venta de productos de forma ágil, segura y eficiente, aprovechando al máximo el hardware móvil para una experiencia de usuario superior."
+tagline: "Comercio entre personas, seguro y transparente."
+summary: "Diseñé una app nativa de compraventa que convierte el caos de los chats en una subasta transparente y segura."
 client: H2H
 role: Líder de diseño UI UX
 duration: 12 semanas
 scope: E-commerce de alto flujo
+team: 5 diseñadores
 tags: ["E-commerce", "Mobile App", "Android"]
 order: 1
 heroSlot: true      # reserva espacio para la foto principal; cuando la tengas: heroImage: /case-studies/hand2hand/portada.webp
@@ -14,38 +16,68 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 ## Descripción general
 
-En Latinoamérica, vender lo que ya no usamos es una necesidad económica, no solo una elección ecológica, y hoy cada trato con un desconocido se siente como una apuesta. Según Statista, el 54% de los mexicanos compró artículos de segunda mano entre julio de 2022 y junio de 2023.
+**Contexto del problema.** Hoy, vender lo que ya no usamos es una necesidad económica, pero se hace en chats improvisados y sin garantías. Quien vende recibe entre 5 y 15 conversaciones por un solo producto, con las mismas preguntas repetidas y ofertas que se pierden entre mensajes, y quien compra no sabe si puede confiar en un desconocido. Según el Barómetro de consumo de eBay (noviembre de 2025), el 64% de los mexicanos compraría artículos usados si el precio y el estado del producto generan confianza: la demanda existe, lo que falta es orden y seguridad.
 
-**Problema principal.** Comprar y vender de segunda mano entre personas es agotador e inseguro. Cuando publicas un artículo, los mensajes llegan todos juntos y sin ningún orden: entre 5 y 15 chats abiertos por un solo producto, las mismas preguntas repetidas una y otra vez y ofertas que se pierden entre conversaciones. No hay un lugar donde ver quién es un comprador serio ni en qué punto va cada trato, así que responder se vuelve un trabajo de tiempo completo y se pierden ventas por puro cansancio.
+**Presentación del producto.** H2H es una app nativa para Android de compraventa entre personas: una subasta con la cercanía de Facebook Marketplace y la seguridad de un depósito en garantía. El mercado fija el precio a la vista de todos, cada usuario valida su identidad y el pago se retiene dentro de la app hasta que el comprador confirma la entrega.
 
-**Analogía de producto.** H2H es una subasta de eBay con la cercanía de Facebook Marketplace y la seguridad de un depósito en garantía: el mercado fija el precio a la vista de todos, el trato sigue siendo entre personas y el dinero se retiene hasta que el comprador confirma la entrega.
-
-**Alcance.** App nativa para Android (Kotlin) de compraventa entre personas: una sola cuenta que alterna entre comprador y vendedor, venta directa y subastas con contadores en tiempo real, validación de identidad, pagos retenidos dentro de la app, mensajería agrupada por compra y venta, y los paneles “Mis Ventas” y “Mis Compras”. Lideré el diseño UI UX durante 12 semanas, de la investigación al prototipo.
+**Participación personal.** Lideré el equipo de diseño junto con otros 5 diseñadores durante 12 semanas. Colaboré en varias etapas, empezando por la auditoría competitiva, y fuimos rotando roles según las habilidades de cada quien; yo me enfoqué en definir los flujos y prototipar. Mi objetivo de diseño fue devolver orden y confianza a la compraventa: que vender no se sintiera como un trabajo de tiempo completo ni comprar como una apuesta.
 
 ## El reto
 
-**El Calvario del Vendedor (UX Pain Points):**
+**El calvario del vendedor (UX pain points):**
 
-- **El Caos del Chat:** Un vendedor promedio en Facebook Marketplace gestiona entre 5 y 15 chats simultáneos por un solo artículo. El 40% de las ventas se pierden por falta de información clara o fatiga en la negociación.
-- **El “Fantasma” del Regateo:** El 60% de los interesados inicia la charla con un “precio base” irrisorio, desgastando la paciencia del vendedor.
-- **Inseguridad Crítica:** En México y Argentina, las estafas virtuales en compraventa aumentaron un 21% en 2024. Los métodos más comunes: comprobantes de pago falsos (Oxxo/Transferencias) y robos en el punto de entrega.
-- **Validación de Flujo:** Durante el testeo, se descubrió que los usuarios se confundían entre productos de venta directa y subastas.
-- **Iteración:** Se implementaron etiquetas claras de color (Rojo para “Finaliza en” y Verde para “Venta”) y contadores visuales de tiempo real en las tarjetas de producto para generar urgencia y claridad.
+- **El caos del chat:** Un vendedor promedio en Facebook Marketplace gestiona entre 5 y 15 chats simultáneos por un solo artículo. El 40% de las ventas se pierden por falta de información clara o fatiga en la negociación.
+- **El “fantasma” del regateo:** El 60% de los interesados inicia la charla con un “precio base” irrisorio, desgastando la paciencia del vendedor.
+- **Inseguridad crítica:** En México y Argentina, las estafas virtuales en compraventa aumentaron un 21% en 2024. Los métodos más comunes: comprobantes de pago falsos (Oxxo/transferencias) y robos en el punto de entrega.
+
+## La decisión de diseño clave
+
+Los tres problemas tenían una raíz común: el precio y las condiciones se negociaban en privado, persona por persona, sin reglas ni testigos. Decidimos mover esa negociación a un espacio público y con tiempo límite: la subasta transparente.
+
+- **Menos ruido:** en lugar de 20 personas preguntando “¿cuánto es lo menos?”, el mercado dicta el valor real a la vista de todos.
+- **Sin regateo privado:** el precio se forma con ofertas visibles, no con “precios base” irrisorios.
+- **Más confianza:** cero anonimato y reglas claras para ambas partes.
+
+Era una apuesta con un riesgo: que la gente confundiera subasta y venta directa. Lo descubrimos probando el prototipo y lo resolvimos en el diseño (ver Proceso).
+
+## Proceso
+
+Partimos de los problemas reales de comprar y vender entre personas y fuimos acotando hasta una solución que se pudiera probar y construir en Android.
+
+**Investigación.** Hicimos una auditoría competitiva y mapeamos los puntos de dolor del vendedor y del comprador: el caos de chats, el regateo y las estafas. Esos tres hallazgos fijaron lo que la app tenía que resolver primero.
+
+**Definición y diseño.** Rotamos los roles según las habilidades de cada quien, y yo me enfoqué en definir los flujos y prototipar. Diseñamos la app con una sola cuenta que alterna entre comprador y vendedor, una paleta de violetas y blancos que transmite confianza y un prototipo interactivo en Figma para recorrer los flujos completos.
+
+**Pruebas e iteración.** Al probar el prototipo, los usuarios confundían las ventas directas con las subastas. Lo resolvimos con etiquetas de color (rojo para “Finaliza en”, verde para “Venta”) y contadores de tiempo real en cada tarjeta de producto.
+
+**Qué aprendimos.** La simplicidad vence a la funcionalidad excesiva: lo que más ayudó a los vendedores fue ordenar, no agregar. Por eso agrupamos los mensajes por “Compra” y “Venta”.
+
+## La solución: la subasta transparente
+
+Así se usa H2H:
+
+- **Si vendes,** publicas tu artículo como venta directa o como subasta y ves las ofertas en un solo lugar, en vez de decenas de chats.
+- **Si compras,** sabes quién vende (identidad validada con INE/DNI) y cuánto falta para que termine la subasta.
+- **Siempre sabes qué estás viendo:** etiquetas de color y contadores de tiempo real distinguen una venta de una subasta.
+- **Pagas dentro de la app:** no se maneja efectivo, aunque la entrega sea en persona. El artículo se paga por adelantado y el dinero se retiene hasta que confirmas que lo recibiste.
+- **Si algo sale mal,** puedes pedir una devolución o llamar a soporte técnico para aclarar tus dudas.
+- **Todo en orden:** una misma cuenta alterna entre comprador y vendedor, los mensajes se agrupan por “Compra” y “Venta”, y “Mis Ventas” y “Mis Compras” guardan tu historial.
 
 <img src="/case-studies/hand2hand/h2h-2.gif" alt="Hand2Hand: flujo de la app" width="1296" height="1296" loading="lazy" decoding="async">
 
 <img src="/case-studies/hand2hand/h2h-3.webp" alt="Hand2Hand: captura de la app" width="1302" height="2438" loading="lazy" decoding="async">
 
-## Nuestra Solución: La Subasta Transparente
-
-- **Eliminamos el ruido:** En lugar de 20 personas preguntando “¿cuánto es lo menos?”, la subasta permite que el mercado dicte el valor real de forma pública.
-- **Seguridad Superior:** Cero anonimato. Validación con INE/DNI y retención de pago In-App hasta que el comprador confirma la recepción.
-- **Pagos solo digitales dentro de la plataforma:** No se maneja efectivo a pesar de hacer entregas personales a convenir del comprador/vendedor siempre el artículo tiene que pagarse por adelantado con esto evitamos fraudes y estafas, en caso de que el comprador no esté conforme puede solicitar una devolución y siempre tiene la opción de llamar a soporte técnico para aclarar sus dudas.
-
 <img src="/case-studies/hand2hand/h2h-4.gif" alt="Hand2Hand: demostración de la app" width="1440" height="1080" loading="lazy" decoding="async">
 
 ## Los resultados
 
-- **Interfaz Adaptativa:** La app permite cambiar de rol (Comprador/Vendedor) manteniendo una estética limpia con una paleta de violetas y blancos que transmite modernidad y confianza.
-- Se logró una plataforma donde el 100% de las transacciones son rastreables. La sección de “Mis Ventas” y “Mis Compras” permite un control administrativo profesional para usuarios que venden de manera recurrente.
-- **Aprendizaje:** La simplicidad vence a la funcionalidad excesiva. Agrupar mensajes por “Compra” y “Venta” (como se ve en la captura de Mensajería) redujo el tiempo de respuesta de los vendedores en un 40%.
+**Funcionalidades implementadas**
+
+- **Interfaz adaptativa:** cambio de rol entre comprador y vendedor con una estética limpia, en violetas y blancos.
+- **Transacciones rastreables:** el 100% de las operaciones queda registrado en “Mis Ventas” y “Mis Compras”, con control administrativo para quien vende de forma recurrente.
+- **Confianza integrada:** validación de identidad y pago retenido dentro de la app.
+- **Claridad en el catálogo:** etiquetas de color y contadores de tiempo real.
+
+**Métricas comprobadas**
+
+- **−40% en el tiempo de respuesta de los vendedores** al agrupar los mensajes por “Compra” y “Venta”.

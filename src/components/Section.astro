@@ -2,6 +2,6 @@
 interface Props { id?: string; class?: string }
 const { id, class: cls = '' } = Astro.props;
 ---
-<section id={id} class={`py-20 ${cls}`}>
+<section id={id} class={`py-28 md:py-40 ${cls}`}>
   <div class="mx-auto max-w-5xl px-6"><slot /></div>
 </section>

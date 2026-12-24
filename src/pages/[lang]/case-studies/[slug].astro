@@ -38,6 +38,7 @@ const cells = [
       </a>
       {d.tags.length > 0 && <div class="cs-tags"><TagPills tags={d.tags} /></div>}
       <h1>{d.title}</h1>
+      {d.tagline && <p class="cs-tagline">{d.tagline}</p>}
       <p class="cs-lead">{d.summary}</p>
 
       <div class="cs-card">
@@ -93,18 +94,24 @@ const cells = [
 
 <style is:global>
   /* Case-study pages follow the original portfolio: white page, 880px column, Inter. */
-  .cs { position: relative; background: #fff; color: #050505; --nav-h: 60px; padding: calc(var(--nav-h) + 150px) 0 120px; font-family: "Inter", var(--font-sans); }
+  .cs { position: relative; background: #fff; color: #050505; --nav-h: 60px; padding: calc(var(--nav-h) + 56px) 0 120px; font-family: "Inter", var(--font-sans); }
   .cs-col { width: min(880px, 100% - 48px); margin-inline: auto; }
   .cs h1 { font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #050505; font-family: inherit; }
-  .cs-back { position: absolute; z-index: 2; top: calc(var(--nav-h) + 56px); left: max(24px, calc((100% - 880px) / 2 - 72px)); display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f1f1f3; color: #050505; transition: background .2s, transform .45s cubic-bezier(0.34, 1.4, 0.5, 1); }
+  .cs-back { position: absolute; z-index: 2; top: calc(var(--nav-h) + 16px); left: max(24px, calc((100% - 880px) / 2 - 72px)); display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f1f1f3; color: #050505; transition: background .2s, transform .45s cubic-bezier(0.34, 1.4, 0.5, 1); }
   .cs-back:hover { background: #e4e4e8; transform: translateX(-4px); }
   .cs-back:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
   /* Selecting text on a case study paints it like a highlighter: pastel marker, soft rounded feel. */
   .cs ::selection { background: #ffe27a; color: #111; }
   .cs h1::selection, .cs h2::selection, .cs h3::selection { background: #cde9ff; }
+  /* Key concepts get a marker stroke as you read: <mark> in the markdown, painted when it scrolls into view. */
+  .cs-body mark { color: inherit; background-color: transparent; background-image: linear-gradient(#fff0a0, #fff0a0); background-repeat: no-repeat; background-position: 0 78%; background-size: 0% 86%; padding: 0 .14em; margin: 0 -.14em; border-radius: .22em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 900ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .cs-body mark.on { background-size: 100% 86%; }
+  @media (scripting: none) { .cs-body mark { background-size: 100% 86%; } }
+  @media (prefers-reduced-motion: reduce) { .cs-body mark { transition: none; background-size: 100% 86%; } }
   .cs-hero { display: block; width: 100%; margin-top: 12px; border-radius: 16px; }
   .cs-hero-slot { aspect-ratio: 16 / 9; background: #d9d9d9; border-radius: 12px; }
   .cs-tags { margin-bottom: 18px; }
+  .cs-tagline { margin-top: 8px; font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #050505; text-wrap: balance; }
   .cs-lead { margin-top: 16px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; color: rgba(5,5,5,.7); }
 
   /* Meta strip: "Label: value | Label: value", bold label + soft value, same Inter. */
@@ -115,9 +122,11 @@ const cells = [
   .cs-div { width: 1px; height: 18px; background: rgba(5, 5, 5, .14); }
 
   .cs-body { margin-top: 24px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; }
-  .cs-body h2, .cs-body h3 { font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; color: #171717; margin: 56px 0 20px; font-family: inherit; }
+  .cs-body h2, .cs-body h3 { font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; color: #171717; margin: 64px 0 24px; font-family: inherit; }
+  .cs-body h2 { margin-top: 128px; }  /* generous air between sections */
+  .cs-body > h2:first-child { margin-top: 96px; }
   .cs-body h4 { font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin: 32px 0 12px; }
-  .cs-body p { margin: 0 0 20px; }
+  .cs-body p { margin: 0 0 24px; }
   .cs-body strong { font-weight: 600; }
   .cs-body ul, .cs-body ol { margin: 0 0 20px; padding-left: 28px; }
   .cs-body ul { list-style: disc; } .cs-body ol { list-style: decimal; }
@@ -125,7 +134,7 @@ const cells = [
   .cs-body a { color: #0099ff; text-decoration: underline; }
   .cs-body img { display: block; width: 100%; height: auto; margin: 40px 0; border-radius: 16px; }
   .cs-body p > img:only-child { margin: 0; }
-  .cs-body p:has(> img:only-child) { margin: 40px 0; }
+  .cs-body p:has(> img:only-child) { margin: 56px 0; }
   /* MacBook mockup: screen image sits under the transparent frame PNG */
   .cs-body .mac { position: relative; width: 100%; aspect-ratio: 2048 / 1331; margin: 40px 0; }
   .cs-body .mac img { margin: 0; border-radius: 0; position: absolute; }
@@ -149,10 +158,26 @@ const cells = [
   .live-card a:hover { text-decoration: underline; }
   .client:hover .live-card, .client:focus-within .live-card { opacity: 1; transform: none; pointer-events: auto; }
 
-  @media (max-width: 1199px) { .cs h1 { font-size: 64px; } .cs-col { width: min(746px, 100% - 48px); } }
+  @media (max-width: 1199px) { .cs h1, .cs-tagline { font-size: 64px; } .cs-col { width: min(746px, 100% - 48px); } }
   @media (max-width: 809px) {
-    .cs { padding: 140px 0 80px; } .cs h1 { font-size: 44px; } .cs-col { width: min(358px, 100% - 32px); }
+    .cs { padding: 112px 0 80px; } .cs h1, .cs-tagline { font-size: 44px; } .cs-col { width: min(358px, 100% - 32px); }
     .cs-body h2, .cs-body h3 { font-size: 28px; }
+    .cs-body h2 { margin-top: 88px; } .cs-body > h2:first-child { margin-top: 64px; }
     .cs-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px; } .cs-div { display: none; }
   }
 </style>
+
+<script>
+  // Paint each <mark> once, when it reaches the reading zone (upper 2/3 of the viewport).
+  const marks = document.querySelectorAll<HTMLElement>('.cs-body mark');
+  if (marks.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        const el = e.target as HTMLElement;
+        setTimeout(() => el.classList.add('on'), i * 180);
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -30% 0px', threshold: 1 });
+    marks.forEach((m) => io.observe(m));
+  }
+</script>
