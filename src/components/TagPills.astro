@@ -1,0 +1,33 @@
+---
+// Tags as tilted pastel chips (same family as the skills pills in the About folder).
+interface Props { tags: readonly string[]; size?: 'sm' | 'md'; center?: boolean }
+const { tags, size = 'md', center = false } = Astro.props;
+const colors = ['#cde9ff', '#ddf5c2', '#e6daff', '#ffddc2', '#fff3a3', '#ffd1e8'];
+const tilt = [-2.2, 1.6, -1.4, 2.4, -1.8, 1.2];
+const sizing = size === 'sm' ? 'px-4 py-2 text-sm rounded-[16px]' : 'px-6 py-3.5 text-lg rounded-[24px]';
+---
+<ul data-tags class={`tags flex flex-wrap gap-3 ${size === 'md' ? 'py-2' : ''} ${center ? 'justify-center' : ''}`} aria-label="Tags">
+  {tags.map((tag, i) => (
+    <li class={`tag cursor-default font-medium lowercase leading-snug tracking-[-0.01em] text-[#111] [rotate:var(--r)] transition-[rotate,scale,translate] duration-[450ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] hover:[rotate:0deg] hover:scale-110 hover:-translate-y-1 motion-reduce:transition-none ${sizing}`} style={`background:${colors[i % colors.length]};--r:${tilt[i % tilt.length]}deg;--d:${i * 110}ms`}>{tag}</li>
+  ))}
+</ul>
+
+<style>
+  /* Stamp-in: each chip drops from big and tilted, lands with a little bounce. Hidden until in view (only when JS runs). */
+  @media (scripting: enabled) { .tags:not(.in) .tag { opacity: 0; } }
+  .tags.in .tag { animation: stamp 560ms cubic-bezier(0.2, 0.9, 0.3, 1) var(--d, 0ms) backwards; }
+  @keyframes stamp {
+    0%   { opacity: 0; scale: 2.1; rotate: calc(var(--r) * 4); translate: 0 -14px; }
+    55%  { opacity: 1; scale: 0.9; rotate: var(--r); translate: 0 0; }
+    78%  { scale: 1.05; }
+    100% { scale: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tags.in .tag { animation: none; } }
+</style>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-tags]').forEach((el) => io.observe(el));
+</script>

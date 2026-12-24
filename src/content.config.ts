@@ -12,6 +12,9 @@ const caseStudies = defineCollection({
     role: z.string(),
     duration: z.string(),
     scope: z.string().optional(),
+    heroImage: z.string().optional(),   // big image right under the data strip
+    heroSlot: z.boolean().default(false), // reserve an empty box for it until the image exists
+    team: z.string().optional(),       // e.g. "Developers + CTO"
     liveUrl: z.string().url().optional(),   // shows a hover card on the client name when set
     tags: z.array(z.string()).default([]),   // chips on project cards
     order: z.number().default(0),

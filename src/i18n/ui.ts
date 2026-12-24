@@ -41,7 +41,7 @@ export const ui = {
       mySkills: { title: 'Mis habilidades', desc: 'Lo que hago: del research a la interfaz terminada.' },
     },
     projects: { title: 'Proyectos', more: 'Más a fondo →' },
-    cases: { title: 'Casos de estudio', blurb: 'El proceso detrás de proyectos seleccionados: problema, enfoque y resultado.', all: 'Ver todos los casos →', back: '← Volver al inicio', backList: '← Todos los casos', client: 'Cliente', role: 'Rol', duration: 'Duración', scope: 'Alcance', prototype: 'Prototipo interactivo', related: 'Mira estos otros proyectos', live: 'Ver sitio en vivo ↗', soon: 'Link en vivo próximamente' },
+    cases: { title: 'Casos de estudio', blurb: 'El proceso detrás de proyectos seleccionados: problema, enfoque y resultado.', all: 'Ver todos los casos →', back: '← Volver al inicio', backList: '← Todos los casos', client: 'Cliente', role: 'Rol', duration: 'Duración', scope: 'Alcance', team: 'Equipo', prototype: 'Prototipo interactivo', related: 'Mira estos otros proyectos', live: 'Ver sitio en vivo ↗', soon: 'Link en vivo próximamente' },
     contact: {
       title: 'Hablemos de trabajo',
       blurb: 'Busco un equipo de producto o una marca con cultura de diseño para desarrollarme. Si crees que puede ser un match con tu empresa, hablemos.',
@@ -49,7 +49,7 @@ export const ui = {
       write: 'Escríbeme', waText: 'Hola, vi tu portafolio online :) ',
     },
     cta: { title: 'Hablemos de trabajo', blurb: '', button: 'Descargar mi CV' },
-    footer: { nav: 'Navegación', contact: 'Contacto', cv: 'Descargar CV', rights: 'Todos los derechos reservados.', top: 'Volver arriba ↑', copy: 'Copiar correo al portapapeles 📎', copied: '¡Copiado!' },
+    footer: { nav: 'Navegación', contact: 'Contacto', cv: 'Descargar CV', rights: 'Todos los derechos reservados.', developed: 'Desarrollado por', top: 'Volver arriba ↑', copy: 'Copiar correo al portapapeles 📎', copied: '¡Copiado!' },
     notFound: { text: 'Esa página no existe.', home: 'Ir al inicio' },
   },
   en: {
@@ -75,7 +75,7 @@ export const ui = {
       mySkills: { title: 'My Skills', desc: 'What I do: from research to finished interface.' },
     },
     projects: { title: 'Projects', more: 'Deep dives →' },
-    cases: { title: 'Case studies', blurb: 'The process behind selected projects: problem, approach, result.', all: 'See all case studies →', back: '← Back home', backList: '← All case studies', client: 'Client', role: 'Role', duration: 'Duration', scope: 'Scope', prototype: 'Interactive prototype', related: 'See these other projects', live: 'View live site ↗', soon: 'Live link coming soon' },
+    cases: { title: 'Case studies', blurb: 'The process behind selected projects: problem, approach, result.', all: 'See all case studies →', back: '← Back home', backList: '← All case studies', client: 'Client', role: 'Role', duration: 'Duration', scope: 'Scope', team: 'Team', prototype: 'Interactive prototype', related: 'See these other projects', live: 'View live site ↗', soon: 'Live link coming soon' },
     contact: {
       title: "Let's talk work",
       blurb: "I'm looking for a product team or a brand with a design culture where I can grow. If you think it could be a match with your company, let's talk.",
@@ -83,7 +83,7 @@ export const ui = {
       write: 'Message me', waText: 'Hi, I saw your portfolio online :) ',
     },
     cta: { title: "Let's talk work", blurb: '', button: 'Download my résumé' },
-    footer: { nav: 'Navigation', contact: 'Contact', cv: 'Download résumé', rights: 'All rights reserved.', top: 'Back to top ↑', copy: 'Copy email to clipboard 📎', copied: 'Copied!' },
+    footer: { nav: 'Navigation', contact: 'Contact', cv: 'Download résumé', rights: 'All rights reserved.', developed: 'Developed by', top: 'Back to top ↑', copy: 'Copy email to clipboard 📎', copied: 'Copied!' },
     notFound: { text: "That page doesn't exist.", home: 'Go home' },
   },
 } as const;

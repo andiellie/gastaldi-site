@@ -2,22 +2,25 @@
 title: Hand2Hand
 summary: "H2H es una plataforma nativa para Android (Kotlin) especializada en el comercio C2C. Optimizada para ofrecer un rendimiento fluido, conecta a usuarios para la compra y venta de productos de forma ágil, segura y eficiente, aprovechando al máximo el hardware móvil para una experiencia de usuario superior."
 client: H2H
-role: Diseñador UI UX - Gráfico
-duration: 6 semanas
+role: Líder de diseño UI UX
+duration: 12 semanas
 scope: E-commerce de alto flujo
-tags: ["Diseño UI UX", "Ecommerce"]
+tags: ["E-commerce", "Mobile App", "Android"]
 order: 1
+heroSlot: true      # reserva espacio para la foto principal; cuando la tengas: heroImage: /case-studies/hand2hand/portada.webp
 cover: /case-studies/hand2hand/h2h-1.webp
 figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=1292-57380&p=f&viewport=286%2C-14%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1319%3A64211&page-id=2%3A4&embed-host=share"
 ---
 
-## Introducción
+## Descripción general
 
-El consumo desenfrenado nos ha llenado de objetos, pero nos ha vaciado la seguridad. En Latinoamérica, vender lo que ya no usamos no es solo una elección ecológica, es una necesidad económica que hoy se siente como caminar por un campo minado.
+En Latinoamérica, vender lo que ya no usamos es una necesidad económica, no solo una elección ecológica, y hoy cada trato con un desconocido se siente como una apuesta. Según Statista, el 54% de los mexicanos compró artículos de segunda mano entre julio de 2022 y junio de 2023.
 
-Se estima que para 2026, el 73% de los consumidores en México elegirá artículos de segunda mano por encima de los nuevos (especialmente en moda y electrónica).
+**Problema principal.** Comprar y vender de segunda mano entre personas es agotador e inseguro. Cuando publicas un artículo, los mensajes llegan todos juntos y sin ningún orden: entre 5 y 15 chats abiertos por un solo producto, las mismas preguntas repetidas una y otra vez y ofertas que se pierden entre conversaciones. No hay un lugar donde ver quién es un comprador serio ni en qué punto va cada trato, así que responder se vuelve un trabajo de tiempo completo y se pierden ventas por puro cansancio.
 
-<img src="/case-studies/hand2hand/h2h-1.webp" alt="Hand2Hand: pantallas de la app" width="1003" height="753" loading="lazy" decoding="async">
+**Analogía de producto.** H2H es una subasta de eBay con la cercanía de Facebook Marketplace y la seguridad de un depósito en garantía: el mercado fija el precio a la vista de todos, el trato sigue siendo entre personas y el dinero se retiene hasta que el comprador confirma la entrega.
+
+**Alcance.** App nativa para Android (Kotlin) de compraventa entre personas: una sola cuenta que alterna entre comprador y vendedor, venta directa y subastas con contadores en tiempo real, validación de identidad, pagos retenidos dentro de la app, mensajería agrupada por compra y venta, y los paneles “Mis Ventas” y “Mis Compras”. Lideré el diseño UI UX durante 12 semanas, de la investigación al prototipo.
 
 ## El reto
 

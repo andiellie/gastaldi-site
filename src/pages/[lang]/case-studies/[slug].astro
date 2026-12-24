@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
+import TagPills from '../../../components/TagPills.astro';
 import { getT, path } from '../../../i18n/utils';
 import type { Lang } from '../../../i18n/ui';
 
@@ -26,11 +27,16 @@ const cells = [
   { label: t.role, value: d.role },
   { label: t.duration, value: d.duration },
   ...(d.scope ? [{ label: t.scope, value: d.scope }] : []),
+  ...(d.team ? [{ label: t.team, value: d.team }] : []),
 ];
 ---
 <BaseLayout lang={lang} title={d.title} description={d.summary}>
   <div class="cs">
     <article class="cs-col">
+      <a href={path(lang, '/#projects')} class="cs-back" aria-label={getT(lang).cases.back.replace('← ', '')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      </a>
+      {d.tags.length > 0 && <div class="cs-tags"><TagPills tags={d.tags} /></div>}
       <h1>{d.title}</h1>
       <p class="cs-lead">{d.summary}</p>
 
@@ -38,9 +44,9 @@ const cells = [
         {cells.map((c, i) => (
           <>
             {i > 0 && <span class="cs-div" aria-hidden="true"></span>}
-            <div class="cs-cell">
-              <p class="cs-label">{c.label}</p>
-              <p class="cs-value">
+            <p class="cs-cell">
+              <strong class="cs-label">{c.label}:</strong>{' '}
+              <span class="cs-value">
                 {c.hover && hasHover ? (
                   <span class="client">
                     <button type="button" aria-describedby="live-card">{c.value}</button>
@@ -51,11 +57,15 @@ const cells = [
                     </span>
                   </span>
                 ) : c.value}
-              </p>
-            </div>
+              </span>
+            </p>
           </>
         ))}
       </div>
+
+      {d.heroImage
+        ? <img class="cs-hero" src={d.heroImage} alt={d.title} loading="eager" decoding="async" />
+        : d.heroSlot && <div class="cs-hero cs-hero-slot" role="img" aria-label={d.title}></div>}
 
       <div class="cs-body"><Content /></div>
 
@@ -83,17 +93,26 @@ const cells = [
 
 <style is:global>
   /* Case-study pages follow the original portfolio: white page, 880px column, Inter. */
-  .cs { background: #fff; color: #050505; --nav-h: 60px; padding: calc(var(--nav-h) + 234px) 0 120px; font-family: "Inter", var(--font-sans); }
+  .cs { position: relative; background: #fff; color: #050505; --nav-h: 60px; padding: calc(var(--nav-h) + 150px) 0 120px; font-family: "Inter", var(--font-sans); }
   .cs-col { width: min(880px, 100% - 48px); margin-inline: auto; }
   .cs h1 { font-size: 80px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #050505; font-family: inherit; }
+  .cs-back { position: absolute; z-index: 2; top: calc(var(--nav-h) + 56px); left: max(24px, calc((100% - 880px) / 2 - 72px)); display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f1f1f3; color: #050505; transition: background .2s, transform .45s cubic-bezier(0.34, 1.4, 0.5, 1); }
+  .cs-back:hover { background: #e4e4e8; transform: translateX(-4px); }
+  .cs-back:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+  /* Selecting text on a case study paints it like a highlighter: pastel marker, soft rounded feel. */
+  .cs ::selection { background: #ffe27a; color: #111; }
+  .cs h1::selection, .cs h2::selection, .cs h3::selection { background: #cde9ff; }
+  .cs-hero { display: block; width: 100%; margin-top: 12px; border-radius: 16px; }
+  .cs-hero-slot { aspect-ratio: 16 / 9; background: #d9d9d9; border-radius: 12px; }
+  .cs-tags { margin-bottom: 18px; }
   .cs-lead { margin-top: 16px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; color: rgba(5,5,5,.7); }
 
-  .cs-card { display: flex; align-items: center; justify-content: space-between; gap: 0; margin-top: 12px; padding: 115px 32px; background: #fafafa; border-radius: 16px; }
-  .cs-cell { flex: 1 0 0; width: 1px; display: flex; flex-direction: column; gap: 6px; }
-  .cs-label { font-size: 16px; line-height: 1.4; letter-spacing: -0.03em; opacity: .7; }
-  .cs-value { font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: -0.03em; }
-  .cs-div { flex: 1 0 0; max-width: 90px; width: 1px; height: 90px; max-height: 90px; position: relative; }
-  .cs-div::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(5,5,5,.1); }
+  /* Meta strip: "Label: value | Label: value", bold label + soft value, same Inter. */
+  .cs-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 12px; padding: 26px 30px; background: #f5f5f7; border-radius: 14px; }
+  .cs-cell { margin: 0; font-size: 15px; line-height: 1.5; letter-spacing: -0.01em; }
+  .cs-label { font-weight: 600; color: #111; }
+  .cs-value { font-weight: 400; color: rgba(5, 5, 5, .6); }
+  .cs-div { width: 1px; height: 18px; background: rgba(5, 5, 5, .14); }
 
   .cs-body { margin-top: 24px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; }
   .cs-body h2, .cs-body h3 { font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; color: #171717; margin: 56px 0 20px; font-family: inherit; }
@@ -134,6 +153,6 @@ const cells = [
   @media (max-width: 809px) {
     .cs { padding: 140px 0 80px; } .cs h1 { font-size: 44px; } .cs-col { width: min(358px, 100% - 32px); }
     .cs-body h2, .cs-body h3 { font-size: 28px; }
-    .cs-card { flex-wrap: wrap; row-gap: 28px; padding: 36px 24px; } .cs-div { display: none; } .cs-cell { flex: 1 1 40%; }
+    .cs-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px; } .cs-div { display: none; }
   }
 </style>

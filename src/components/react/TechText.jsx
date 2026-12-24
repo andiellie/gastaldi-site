@@ -56,6 +56,7 @@ const TechText = ({
   speed = 1,
   clickKick = true,
   autoLayout = false,
+  figma = false,
   intro = 'none',
   introDuration = 2,
   guides = false,
@@ -93,6 +94,7 @@ const TechText = ({
       speed,
       clickKick,
       autoLayout,
+      figma,
       intro,
       introDuration,
       guides
@@ -387,20 +389,34 @@ const TechText = ({
           ctx.textAlign = 'left';
         }
       }
-      // frame + corner handles
+      // Figma auto-layout selection: purple frame, white square handles, "W × H Hug" pill underneath.
       const fx1 = crisp(x1), fy1 = crisp(y1), fx2 = crisp(x2), fy2 = crisp(y2);
       ctx.strokeStyle = PURPLE;
       ctx.fillStyle = '#ffffff';
       ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1.5;
       ctx.strokeRect(fx1, fy1, fx2 - fx1, fy2 - fy1);
+      ctx.lineWidth = 1;
       for (const [cx, cy] of [[fx1, fy1], [fx2, fy1], [fx2, fy2], [fx1, fy2]]) {
-        ctx.fillRect(Math.round(cx) - 3, Math.round(cy) - 3, 7, 7);
-        ctx.strokeRect(Math.round(cx) - 2.5, Math.round(cy) - 2.5, 6, 6);
+        ctx.beginPath();
+        ctx.rect(Math.round(cx) - 4, Math.round(cy) - 4, 8, 8);
+        ctx.fill();
+        ctx.stroke();
       }
-      ctx.font = LABEL_FONT;
-      ctx.textBaseline = 'bottom';
+      const tag = `${Math.round(x2 - x1)} × ${Math.round(y2 - y1)} Hug`;
+      ctx.font = '600 13px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const tw = ctx.measureText(tag).width + 20;
+      const mx = (fx1 + fx2) / 2;
+      const ty = Math.round(fy2) + 14;
       ctx.fillStyle = PURPLE;
-      ctx.fillText('Auto layout · Wrap', Math.round(fx1), Math.round(fy1) - 8);
+      ctx.beginPath();
+      ctx.roundRect(Math.round(mx - tw / 2), ty, tw, 26, 5);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(tag, Math.round(mx), ty + 13.5);
+      ctx.textAlign = 'left';
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha = 1;
     };
@@ -569,6 +585,46 @@ const TechText = ({
         ctx.rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 4);
         ctx.globalAlpha = 0.7 * a;
         ctx.fill();
+      }
+
+      if (s.figma) {
+        // Figma-style selection: solid blue frame, white square handles, dimension pill underneath.
+        const BLUE = '#0d99ff';
+        ctx.strokeStyle = BLUE;
+        ctx.fillStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = a;
+        ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+        // Figma's selection guides: the top and left edges run on past the frame.
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x2, Math.round(y1) + 0.5);
+        ctx.lineTo(width, Math.round(y1) + 0.5);
+        ctx.moveTo(Math.round(x1) + 0.5, y2);
+        ctx.lineTo(Math.round(x1) + 0.5, height);
+        ctx.stroke();
+        for (const [hx, hy] of [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]) {
+          ctx.beginPath();
+          ctx.rect(Math.round(hx) - 4, Math.round(hy) - 4, 8, 8);
+          ctx.fill();
+          ctx.stroke();
+        }
+        const label = `${Math.round(glyph.box.x2 - glyph.box.x1)} × ${Math.round(glyph.box.y2 - glyph.box.y1)}`;
+        ctx.font = '600 11px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tw = ctx.measureText(label).width + 16;
+        const cx = (x1 + x2) / 2;
+        const ly = Math.round(y2) + 12;
+        ctx.fillStyle = BLUE;
+        ctx.beginPath();
+        ctx.roundRect(Math.round(cx - tw / 2), ly, tw, 20, 4);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(label, Math.round(cx), ly + 10.5);
+        ctx.textAlign = 'left';
+        ctx.globalAlpha = 1;
+        return;
       }
 
       ctx.beginPath();
@@ -876,10 +932,11 @@ const TechText = ({
       const focus = introducing ? typing : dragging >= 0 ? dragging : active ? glyphAt(lens.x, lens.y) : -1;
       if (focus >= 0 && s.selection) {
         const glyph = glyphs[focus];
-        const bx1 = glyph.box.x1 + glyph.offset.x - 6;
-        const by1 = glyph.box.y1 + glyph.offset.y - 6;
-        const bx2 = glyph.box.x2 + glyph.offset.x + 6;
-        const by2 = glyph.box.y2 + glyph.offset.y + 6;
+        const pad = s.figma ? 0 : 6;
+        const bx1 = glyph.box.x1 + glyph.offset.x - pad;
+        const by1 = glyph.box.y1 + glyph.offset.y - pad;
+        const bx2 = glyph.box.x2 + glyph.offset.x + pad;
+        const by2 = glyph.box.y2 + glyph.offset.y + pad;
         if (frame.index < 0 || frame.alpha < 0.02) {
           frame.x1 = bx1;
           frame.y1 = by1;

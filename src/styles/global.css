@@ -17,3 +17,6 @@ body { @apply bg-ink text-stone-100 antialiased; }
 
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
 a, button, summary { cursor: pointer; }
+
+/* Text selection: accent highlight on the dark pages. */
+::selection { background: #e8b04b; color: #08080a; }

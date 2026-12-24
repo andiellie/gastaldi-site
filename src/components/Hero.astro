@@ -1,14 +1,14 @@
 ---
 import type { Lang } from '../i18n/ui';
 import { getT } from '../i18n/utils';
-import TechText from './react/TechText.jsx';
+import HeroText from './react/HeroText.jsx';
 const { lang } = Astro.props as { lang: Lang };
 const t = getT(lang).hero;
 ---
 <!-- HERO: full screen. Interactive wordmark: hover a letter to see its outline, drag it, click to kick. -->
 <section id="hero" class="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-center text-stone-100">
   <h1 class="sr-only">{t.eyebrow}</h1>
-  <TechText
+  <HeroText
     client:load
     text="andiesgn"
     fontWeight={600}
@@ -21,6 +21,7 @@ const t = getT(lang).hero;
     introDuration={2}
     clickKick
     autoLayout
+    figma
     guides={false}
     bounce={0.25}
     accentColor="#e8b04b"
