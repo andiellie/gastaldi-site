@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
+import H2HFlow from '../../../components/H2HFlow.astro';
 import TagPills from '../../../components/TagPills.astro';
 import { getT, path } from '../../../i18n/utils';
 import type { Lang } from '../../../i18n/ui';
@@ -69,6 +70,7 @@ const cells = [
         : d.heroSlot && <div class="cs-hero cs-hero-slot" role="img" aria-label={d.title}></div>}
 
       <div class="cs-body"><Content /></div>
+      {d.flow && <H2HFlow lang={lang} />}
 
       {d.figma && (
         <section class="cs-body">
@@ -123,9 +125,11 @@ const cells = [
 
   .cs-body { margin-top: 24px; font-size: 18px; line-height: 1.5; letter-spacing: -0.02em; }
   .cs-body h2, .cs-body h3 { font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; color: #171717; margin: 64px 0 24px; font-family: inherit; }
-  .cs-body h2 { margin-top: 128px; }  /* generous air between sections */
+  .cs-body h2 { margin-top: 200px; }  /* generous air between sections */
   .cs-body > h2:first-child { margin-top: 96px; }
   .cs-body h4 { font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin: 32px 0 12px; }
+  .cs-body h4 { display: inline; background: linear-gradient(transparent 12%, #eef9e4 12%, #eef9e4 92%, transparent 92%); padding: 2px 6px; margin-left: -6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.7; color: #14532d; }
+  .cs-body h4 + p { margin-top: 20px; }
   .cs-body p { margin: 0 0 24px; }
   .cs-body strong { font-weight: 600; }
   .cs-body ul, .cs-body ol { margin: 0 0 20px; padding-left: 28px; }
@@ -163,7 +167,7 @@ const cells = [
   @media (max-width: 809px) {
     .cs { padding: 112px 0 80px; } .cs h1, .cs-tagline { font-size: 44px; } .cs-col { width: min(358px, 100% - 32px); }
     .cs-body h2, .cs-body h3 { font-size: 28px; }
-    .cs-body h2 { margin-top: 88px; } .cs-body > h2:first-child { margin-top: 64px; }
+    .cs-body h2 { margin-top: 120px; } .cs-body > h2:first-child { margin-top: 64px; }
     .cs-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px; } .cs-div { display: none; }
   }
 </style>

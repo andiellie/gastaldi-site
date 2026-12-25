@@ -1,0 +1,159 @@
+---
+// Animated flow diagram: buyer lane + seller lane meet in the same auction. Same account, two roles.
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const es = lang === 'es';
+const L = es ? {
+  buyer: 'COMPRADOR', seller: 'VENDEDOR',
+  b: [['Encuentra el artículo', 'Venta directa o subasta'], ['Sube su ID', 'Valida su identidad'], ['Hace su oferta', 'Ve el contador en vivo']],
+  s: [['Publica su artículo', 'Venta directa o subasta'], ['Sube su ID', 'Valida su identidad'], ['Recibe las ofertas', 'Todas en un solo lugar']],
+  auction: 'Subasta', auctionSub: 'Ofertas visibles para todos', ends: 'Finaliza en',
+  pay: ['Pago 100% por H2H', 'Se retiene en la plataforma'], delivery: ['Envío o entrega', 'Se coordina según lo que decidan'], release: ['Confirma la recepción', 'Recién entonces se libera el pago', 'Si no confirma, se da por recibido', '48 h después de marcada la entrega'],
+  role: 'Misma cuenta, cambia de rol',
+  caption: 'Un mismo usuario puede comprar y vender: ambos roles participan en la misma subasta.',
+  label: 'Diagrama del flujo de Hand2Hand: ambos suben su ID para validar su identidad, participan en la misma subasta, el pago se hace 100% por H2H, el envío o la entrega se coordina según lo que decidan y el pago se libera solo cuando se confirma la recepción (o se da por recibido a las 48 horas).',
+} : {
+  buyer: 'BUYER', seller: 'SELLER',
+  b: [['Finds the item', 'Direct sale or auction'], ['Uploads their ID', 'Identity verified'], ['Places a bid', 'Sees the live countdown']],
+  s: [['Lists the item', 'Direct sale or auction'], ['Uploads their ID', 'Identity verified'], ['Receives the bids', 'All in one place']],
+  auction: 'Auction', auctionSub: 'Bids visible to everyone', ends: 'Ends in',
+  pay: ['Payment 100% through H2H', 'Held on the platform'], delivery: ['Shipping or handover', 'Arranged as they decide'], release: ['Confirms receipt', 'Only then is the payment released', 'If they don’t, it counts as received', '48 h after delivery is marked'],
+  role: 'Same account, switch roles',
+  caption: 'One user can both buy and sell: both roles take part in the same auction.',
+  label: 'Hand2Hand flow diagram: both upload their ID to verify their identity, take part in the same auction, payment is 100% through H2H, shipping or handover is arranged as they decide, and the payment is released only once receipt is confirmed (or counts as received after 48 hours).',
+};
+const X = [30, 222, 414];
+---
+<figure class="flow-diagram" data-flow>
+  <div class="flow-scroll">
+    <svg viewBox="0 0 1090 430" role="img" aria-label={L.label} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#b9b3d9" /></marker>
+      </defs>
+
+      <text x="30" y="62" class="lane">{L.buyer}</text>
+      <text x="30" y="282" class="lane">{L.seller}</text>
+
+      <!-- edges -->
+      <g class="edges" fill="none" stroke="#d8d4ea" stroke-width="2" marker-end="url(#arr)">
+        <path d="M190 110H220" /><path d="M382 110H412" />
+        <path d="M190 330H220" /><path d="M382 330H412" />
+        <path d="M574 110C600 110 600 185 618 185" /><path d="M574 330C600 330 600 255 618 255" />
+        <path d="M810 200C835 200 835 110 858 110" />
+        <path d="M965 142V186" /><path d="M965 252V296" />
+      </g>
+      <g class="edges flow" fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round">
+        <path d="M190 110H220" /><path d="M382 110H412" />
+        <path d="M190 330H220" /><path d="M382 330H412" />
+        <path d="M574 110C600 110 600 185 618 185" /><path d="M574 330C600 330 600 255 618 255" />
+        <path d="M810 200C835 200 835 110 858 110" />
+        <path d="M965 142V186" /><path d="M965 252V296" />
+      </g>
+
+      <!-- role switch -->
+      <g class="roleswitch">
+        <path d="M302 142V200M302 240V298" stroke="#6d4aff" stroke-width="1.5" stroke-dasharray="3 5" fill="none" />
+        <rect x="167" y="200" width="270" height="40" rx="20" fill="#f3efff" stroke="#6d4aff" stroke-opacity=".35" />
+        <path d="M193 214v12m0-12-4 4m4-4 4 4m-4 8-4-4m4 4 4-4" stroke="#6d4aff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="312" y="225" text-anchor="middle" class="pill">{L.role}</text>
+      </g>
+
+      <!-- buyer + seller steps -->
+      {L.b.map((n, i) => (
+        <g class="node" style={`--i:${i}`}>
+          <rect x={X[i]} y="78" width="160" height="64" rx="14" />
+          <text x={X[i] + 80} y="105" text-anchor="middle" class="t">{n[0]}</text>
+          <text x={X[i] + 80} y="125" text-anchor="middle" class="s">{n[1]}</text>
+        </g>
+      ))}
+      {L.s.map((n, i) => (
+        <g class="node" style={`--i:${i}`}>
+          <rect x={X[i]} y="298" width="160" height="64" rx="14" />
+          <text x={X[i] + 80} y="325" text-anchor="middle" class="t">{n[0]}</text>
+          <text x={X[i] + 80} y="345" text-anchor="middle" class="s">{n[1]}</text>
+        </g>
+      ))}
+
+      <!-- auction -->
+      <g class="node auction" style="--i:3">
+        <rect x="620" y="150" width="190" height="140" rx="18" />
+        <text x="715" y="190" text-anchor="middle" class="t big">{L.auction}</text>
+        <text x="715" y="212" text-anchor="middle" class="s">{L.auctionSub}</text>
+        <rect x="650" y="232" width="130" height="30" rx="15" fill="#ffe3e3" />
+        <circle cx="668" cy="247" r="4" fill="#e03131" class="live" />
+        <text x="680" y="252" class="ends">{L.ends} 02:14</text>
+      </g>
+
+      <!-- after the auction -->
+      <g class="node" style="--i:4">
+        <rect x="860" y="78" width="210" height="64" rx="14" />
+        <text x="965" y="105" text-anchor="middle" class="t">{L.pay[0]}</text>
+        <text x="965" y="125" text-anchor="middle" class="s">{L.pay[1]}</text>
+      </g>
+      <g class="node" style="--i:5">
+        <rect x="860" y="188" width="210" height="64" rx="14" />
+        <text x="965" y="215" text-anchor="middle" class="t">{L.delivery[0]}</text>
+        <text x="965" y="235" text-anchor="middle" class="s">{L.delivery[1]}</text>
+      </g>
+      <g class="node" style="--i:6">
+        <rect x="860" y="298" width="210" height="104" rx="14" />
+        <text x="965" y="325" text-anchor="middle" class="t">{L.release[0]}</text>
+        <text x="965" y="345" text-anchor="middle" class="s">{L.release[1]}</text>
+        <line x1="885" x2="1045" y1="360" y2="360" stroke="#e3e0f0" />
+        <text x="965" y="380" text-anchor="middle" class="s">{L.release[2]}</text>
+        <text x="965" y="396" text-anchor="middle" class="s">{L.release[3]}</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>{L.caption}</figcaption>
+</figure>
+
+<style>
+  .flow-diagram { margin: 56px 0 24px; padding: 28px 24px 20px; background: #f5f5f7; border-radius: 24px; }
+  .flow-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  svg { display: block; min-width: 760px; width: 100%; height: auto; font-family: inherit; }
+  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: rgba(5,5,5,.6); text-align: center; letter-spacing: -0.01em; }
+
+  .lane { font-size: 12px; font-weight: 700; letter-spacing: .14em; fill: #6d4aff; }
+  .t { font-size: 15px; font-weight: 600; fill: #111; letter-spacing: -0.01em; }
+  .t.big { font-size: 20px; }
+  .s { font-size: 12px; fill: #6b6b76; }
+  .pill { font-size: 13px; font-weight: 600; fill: #4a2fd0; }
+  .ends { font-size: 13px; font-weight: 700; fill: #c92a2a; }
+
+  .node rect { fill: #fff; stroke: #e3e0f0; stroke-width: 1.5; }
+  .auction rect:first-of-type { fill: #f3efff; stroke: #6d4aff; stroke-opacity: .5; }
+
+  .flow path { stroke-dasharray: 5 9; opacity: .75; animation: dash 1.1s linear infinite; }
+  .live { animation: blink 1.4s ease-in-out infinite; }
+  @keyframes dash { to { stroke-dashoffset: -14; } }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  /* Steps light up one after another, then the loop restarts. */
+  .node { --d: calc(var(--i) * 1.3s); }
+  .node > rect:first-of-type { animation: lit 12.5s ease-in-out var(--d) infinite; }
+  @keyframes lit {
+    0%, 16%, 100% { fill: #fff; stroke: #e3e0f0; }
+    4%, 12% { fill: #efe9ff; stroke: #6d4aff; }
+  }
+  .auction > rect:first-of-type { animation-name: litAuction; }
+  @keyframes litAuction {
+    0%, 16%, 100% { fill: #f3efff; stroke: #b9a9ff; }
+    4%, 12% { fill: #e3d9ff; stroke: #6d4aff; }
+  }
+
+  .flow-diagram:not(.play) * { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .flow-diagram * { animation: none !important; } .flow path { stroke-dasharray: none; } }
+  @media (max-width: 767px) { .flow-diagram { padding: 20px 12px 16px; border-radius: 20px; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((el) => {
+    // Drop into the marked slot inside the long text (if the page has one), then start when visible.
+    const slot = document.querySelector('[data-slot="flow"]');
+    if (slot) slot.replaceWith(el);
+    new IntersectionObserver((entries, io) => {
+      entries.forEach((e) => { if (e.isIntersecting) { el.classList.add('play'); io.disconnect(); } });
+    }, { threshold: 0.3 }).observe(el);
+  });
+</script>

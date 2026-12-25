@@ -13,6 +13,7 @@ const caseStudies = defineCollection({
     duration: z.string(),
     scope: z.string().optional(),
     heroImage: z.string().optional(),   // big image right under the data strip
+    flow: z.boolean().default(false),   // shows the animated buyer/seller flow diagram
     heroSlot: z.boolean().default(false), // reserve an empty box for it until the image exists
     tagline: z.string().optional(),    // frase corta bajo el título
     team: z.string().optional(),       // e.g. "Developers + CTO"

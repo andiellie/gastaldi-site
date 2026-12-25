@@ -9,6 +9,7 @@ scope: E-commerce de alto flujo
 team: 5 diseñadores
 tags: ["E-commerce", "Mobile App", "Android"]
 order: 1
+flow: true
 heroSlot: true      # reserva espacio para la foto principal; cuando la tengas: heroImage: /case-studies/hand2hand/portada.webp
 cover: /case-studies/hand2hand/h2h-1.webp
 cover2: /case-studies/hand2hand/h2h-3.webp
@@ -23,11 +24,11 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 **Participación personal.** Lideré el equipo de diseño junto con otros 5 diseñadores durante 12 semanas. Participé en varias etapas, empezando por la auditoría competitiva, y rotamos roles según las habilidades de cada quien; yo me enfoqué en definir los flujos y prototipar. Mi objetivo de diseño fue devolver orden y confianza a la compraventa: que vender no se sintiera como un trabajo de tiempo completo ni comprar como una apuesta.
 
-## El reto
+## El desafío
 
 Diseñamos Hand2Hand para quienes compran y venden artículos de segunda mano directamente entre personas: ganar dinero con lo que ya no usan o encontrar buenos precios. Pero los marketplaces que analizamos funcionan con chats informales, negociaciones sin estructura y transacciones entre desconocidos. El vendedor pierde tiempo en conversaciones repetidas; el comprador no tiene la confianza para decidirse. Ambos necesitan una transacción simple, predecible y segura.
 
-El desafío de diseño tenía tres niveles:
+#### El desafío de diseño tenía tres niveles:
 
 **Claridad en los chats entre vendedor y comprador.** Un solo producto puede abrir decenas de conversaciones con las mismas preguntas y ofertas de todo tipo. Teníamos que definir un flujo con una jerarquía lógica, en el que el usuario supiera de inmediato en qué etapa está cada operación, ya sea que compre o venda mucho por la app, y en el que ningún chat pasara desapercibido o se perdiera.
 
@@ -37,23 +38,28 @@ El desafío de diseño tenía tres niveles:
 
 ## La decisión de diseño clave
 
-Los tres problemas tenían una raíz común: el precio y las condiciones se negociaban en privado, persona por persona, sin reglas ni testigos. Decidimos mover esa negociación a un espacio público y con tiempo límite: la subasta transparente.
+Los tres problemas tenían algo en común: el precio y las condiciones se negociaban en privado sin reglas ni testigos. Decidimos hacer el proceso más transparente por medio del sistema de subastas.
 
-- **Menos ruido:** en lugar de 20 personas preguntando “¿cuánto es lo menos?”, el mercado dicta el valor real a la vista de todos.
-- **Sin regateo privado:** el precio se forma con ofertas visibles, no con “precios base” irrisorios.
-- **Más confianza:** cero anonimato y reglas claras para ambas partes.
+- **Chats ordenados:** ordenamos los chats con etiquetas claras y un resumen, para que compradores y vendedores sepan con quién están hablando. Quienes venden o compran mucho suelen tener mensajes confusos en su bandeja de entrada. Un cambio sutil que hace la diferencia.
+- **Del regateo a la subasta:** el regateo lo convertimos en una subasta visible para todos los usuarios.
+- **Más seguridad:** diseñamos un sistema pensado en la seguridad de los usuarios, que se construye con reputación.
+- **Cambio sencillo de rol:** pasar del flujo de comprador al de vendedor es muy sencillo, con una misma cuenta y sin salir de la app.
 
 Era una apuesta con un riesgo: que la gente confundiera subasta y venta directa. Lo descubrimos probando el prototipo, y yo lo resolví en el diseño (ver Proceso).
+
+<div data-slot="flow"></div>
 
 ## Proceso
 
 Partimos de los problemas reales de comprar y vender entre personas y fuimos acotando hasta una solución que se pudiera probar y construir en Android.
 
-**Investigación.** Hicimos una auditoría competitiva y mapeamos los puntos de dolor del vendedor y del comprador: el caos de chats, el regateo y las estafas. Esos tres hallazgos fijaron lo que la app tenía que resolver primero.
+**Investigación.** Yo me encargué de auditar a la competencia: analicé apps de compraventa como Trendier, Gloset, Mercado Libre y eBay, entre otras, y me basé en sus sistemas de seguridad para los usuarios. En esta etapa analicé los flujos para encontrar patrones. Con el equipo mapeamos los puntos de dolor del vendedor y del comprador: el caos de chats, el regateo y las estafas. Esos tres hallazgos fijaron lo que la app tenía que resolver primero.
 
 **Definición y diseño.** Rotamos los roles según las habilidades de cada quien, y yo me enfoqué en definir los flujos y prototipar. Diseñé la app con una sola cuenta que alterna entre comprador y vendedor, una paleta de violetas y blancos que transmite confianza y un prototipo interactivo en Figma para recorrer los flujos completos.
 
-**Pruebas e iteración.** Al probar el prototipo, los usuarios confundían las ventas directas con las subastas. Lo resolví con etiquetas de color (rojo para “Finaliza en”, verde para “Venta”) y contadores de tiempo real en cada tarjeta de producto.
+**Identidad visual.** La identidad combina un isologo que simula una mano con el nombre de la app. Está pensada para destacarse de las tiendas existentes y, al mismo tiempo, inspirar confianza con una estética moderna y una tipografía redonda: mientras más redondeado es un diseño, más amable lo percibe el usuario.
+
+**Pruebas e iteración.** Probé un prototipo de baja fidelidad con 20 personas para validar mi flujo. Les hice preguntas como “¿consideras que es fácil comprar en la app?”. En las pruebas, los usuarios confundían las ventas directas con las subastas. Lo resolví con etiquetas de color (rojo para “Finaliza en”, verde para “Venta”) y contadores de tiempo real en cada tarjeta de producto.
 
 **Qué aprendimos.** La simplicidad vence a la funcionalidad excesiva: lo que más ayudó a los vendedores fue ordenar, no agregar. Por eso agrupamos los mensajes por “Compra” y “Venta”.
 
@@ -68,17 +74,34 @@ Así diseñé que se use H2H:
 - **Si algo sale mal,** puedes pedir una devolución o llamar a soporte técnico para aclarar tus dudas.
 - **Todo en orden:** una misma cuenta alterna entre comprador y vendedor, los mensajes se agrupan por “Compra” y “Venta”, y “Mis Ventas” y “Mis Compras” guardan tu historial.
 
-<img src="/case-studies/hand2hand/h2h-2.gif" alt="Hand2Hand: flujo de la app" width="1296" height="1296" loading="lazy" decoding="async">
+### Pantallas clave
 
-<img src="/case-studies/hand2hand/h2h-3.webp" alt="Hand2Hand: captura de la app" width="1302" height="2438" loading="lazy" decoding="async">
+Los datos de ejemplo y el copy se perfeccionaron en 2026 para que todas las pantallas cumplan con las reglas establecidas.
 
-<img src="/case-studies/hand2hand/h2h-4.gif" alt="Hand2Hand: demostración de la app" width="1440" height="1080" loading="lazy" decoding="async">
+**Logotipo.** El nombre de la app con trazo manuscrito en violeta y un “2” en forma de corazón, que le da calidez a la marca.
 
-## Los resultados
+<img src="/case-studies/hand2hand/h2h-2.gif" alt="Hand2Hand: logotipo animado" width="1296" height="1296" loading="lazy" decoding="async">
 
-Esto es lo que construimos y lo que logramos medir.
+**Las pantallas clave de la app:**
 
-**Funcionalidades implementadas**
+- **Inicio.** Categorías, banner de promociones y “Subastas del día” para empezar a explorar.
+- **Mi cuenta.** Perfil con calificación y reseñas, y acceso a información personal, datos de la cuenta, seguridad, tarjetas y domicilio.
+- **Mensajes.** Conversaciones separadas en pestañas Todo, Compra y Venta, con etiquetas de color (“Compra” y un verde para “Venta”), contador de mensajes sin leer y hora del último mensaje.
+- **Favoritos.** Ventas y subastas guardadas en pestañas separadas; las subastas muestran la puja actual y el contador “Finaliza en”.
+- **Subasta.** “Subastas del día” y el resto de las subastas, con búsqueda, filtros, puja actual y tiempo restante.
+- **Mis compras.** Historial por fecha, con el estado de cada pedido (Entregado, Subastado) y pestañas Todo, Compra y Subasta.
+- **Mis ventas.** El mismo historial desde el lado del vendedor.
+- **Centro de ayuda.** Preguntas frecuentes por categoría, como cómo vender, cómo comprar, métodos de pago, cómo funcionan las subastas y cómo asegurarte de que un vendedor es confiable.
+
+<img src="/case-studies/hand2hand/h2h-3.webp" alt="Hand2Hand: pantallas clave de la app" width="1302" height="2438" loading="lazy" decoding="async">
+
+**Recorrido por la app.** Desde los primeros puntos de contacto del usuario, pasando por la publicación de un nuevo producto y las direcciones guardadas para las transacciones entre vendedor y comprador, hasta el perfil con ajustes, ayuda y cierre de sesión.
+
+<img src="/case-studies/hand2hand/h2h-4.gif" alt="Hand2Hand: recorrido por la app" width="1440" height="1080" loading="lazy" decoding="async">
+
+## Impacto y resultados
+
+Se lanzó como una aplicación móvil independiente con todas las funciones implementadas:
 
 - **Interfaz adaptativa:** cambio de rol entre comprador y vendedor con una estética limpia, en violetas y blancos.
 - **Transacciones rastreables:** el 100% de las operaciones queda registrado en “Mis Ventas” y “Mis Compras”, con control administrativo para quien vende de forma recurrente.
@@ -88,3 +111,11 @@ Esto es lo que construimos y lo que logramos medir.
 **Métricas comprobadas**
 
 - **−40% en el tiempo de respuesta de los vendedores** al agrupar los mensajes por “Compra” y “Venta”.
+
+**Lo que no medimos.** Al ser una app nativa lanzada en Argentina en tiempo récord, el cliente quería un producto terminado y no nos permitió acceder a las estadísticas de descargas y uso. Por eso este caso no incluye métricas de adopción.
+
+**Lo que sí detectamos.** Al menos con la investigación con usuarios pudimos identificar dos cosas: tendían a dar clic en elementos que no eran clicables, y reportaron querer verificarse con otros tipos de documentos, no solo con INE o DNI.
+
+**Lo que la investigación y las pruebas nos dijeron antes del lanzamiento.** No todos los usuarios están acostumbrados a la subasta. Por eso, para una segunda etapa propongo iterar sobre etiquetas que marquen los productos como “negociables” o “no negociables”, de modo que los vendedores no reciban mensajes indeseados de quienes no están abiertos a negociar.
+
+Los onboardings suelen no ser tan efectivos, así que también consideramos lanzar una sección de ayuda tipo tutorial, a la que el usuario pueda recurrir si no sabe usar alguna función. Así nadie se pierde en la app y evitamos un onboarding molesto.
