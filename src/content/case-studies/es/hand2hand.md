@@ -17,22 +17,23 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 ## Descripción general
 
-**Contexto del problema.** Hoy, vender lo que ya no usamos es una necesidad económica, pero se hace en chats improvisados y sin garantías. Quien vende recibe entre 5 y 15 conversaciones por un solo producto, con las mismas preguntas repetidas y ofertas que se pierden entre mensajes, y quien compra no sabe si puede confiar en un desconocido. Según el Barómetro de consumo de eBay (noviembre de 2025), el 64% de los mexicanos compraría artículos usados si el precio y el estado del producto generan confianza: la demanda existe, lo que falta es orden y seguridad.
+**Contexto del problema.** Vender lo que ya no usamos es una necesidad económica, pero se hace en chats improvisados y sin garantías. Quien vende recibe entre 5 y 15 conversaciones por un solo producto, con las mismas preguntas repetidas y ofertas que se pierden entre mensajes, y quien compra no sabe si puede confiar en un desconocido. Según el Barómetro de consumo de eBay (noviembre de 2025), el 64% de los mexicanos compraría artículos usados si el precio y el estado del producto generan confianza: la demanda existe, lo que falta es orden y seguridad.
 
-**Presentación del producto.** H2H es una app nativa para Android de compraventa entre personas: una subasta con la cercanía de Facebook Marketplace y la seguridad de un depósito en garantía. El mercado fija el precio a la vista de todos, cada usuario valida su identidad y el pago se retiene dentro de la app hasta que el comprador confirma la entrega.
+**Presentación del producto.** Diseñé H2H, una app nativa para Android de compraventa entre personas: una subasta con la cercanía de Facebook Marketplace y la seguridad de un depósito en garantía. El mercado fija el precio a la vista de todos, cada usuario valida su identidad y el pago se retiene dentro de la app hasta que el comprador confirma la entrega.
 
-**Participación personal.** Lideré el equipo de diseño junto con otros 5 diseñadores durante 12 semanas. Colaboré en varias etapas, empezando por la auditoría competitiva, y fuimos rotando roles según las habilidades de cada quien; yo me enfoqué en definir los flujos y prototipar. Mi objetivo de diseño fue devolver orden y confianza a la compraventa: que vender no se sintiera como un trabajo de tiempo completo ni comprar como una apuesta.
+**Participación personal.** Lideré el equipo de diseño junto con otros 5 diseñadores durante 12 semanas. Participé en varias etapas, empezando por la auditoría competitiva, y rotamos roles según las habilidades de cada quien; yo me enfoqué en definir los flujos y prototipar. Mi objetivo de diseño fue devolver orden y confianza a la compraventa: que vender no se sintiera como un trabajo de tiempo completo ni comprar como una apuesta.
 
 ## El reto
 
-Hand2Hand nació para quienes compran y venden artículos de segunda mano directamente entre personas: ganar dinero con lo que ya no usan o encontrar buenos precios. Pero los marketplaces existentes funcionan con chats informales, negociaciones sin estructura y transacciones entre desconocidos. El vendedor pierde tiempo en conversaciones repetidas; el comprador no tiene la confianza para decidirse. Ambos necesitan una transacción simple, predecible y segura.
+Diseñamos Hand2Hand para quienes compran y venden artículos de segunda mano directamente entre personas: ganar dinero con lo que ya no usan o encontrar buenos precios. Pero los marketplaces que analizamos funcionan con chats informales, negociaciones sin estructura y transacciones entre desconocidos. El vendedor pierde tiempo en conversaciones repetidas; el comprador no tiene la confianza para decidirse. Ambos necesitan una transacción simple, predecible y segura.
 
-Detectamos cuatro problemas:
+El desafío de diseño tenía tres niveles:
 
-- **Vender es difícil de gestionar.** Un solo producto puede significar decenas de conversaciones, preguntas repetidas y ofertas dispersas en distintos chats.
-- **El precio se negocia en privado.** Las ofertas son inconsistentes y los demás compradores no las ven, así que el vendedor no sabe cuánto vale realmente su artículo.
-- **Entre desconocidos no hay motivos para confiar.** Identidades poco claras, pagos sin confirmar y entregas inciertas.
-- **Dos formas de comprar, un marketplace confuso.** Venta directa y subasta convivían en el mismo espacio. En las pruebas de usabilidad, la gente no distinguía una de otra antes de interactuar con la publicación.
+**Claridad en los chats entre vendedor y comprador.** Un solo producto puede abrir decenas de conversaciones con las mismas preguntas y ofertas de todo tipo. Teníamos que definir un flujo con una jerarquía lógica, en el que el usuario supiera de inmediato en qué etapa está cada operación, ya sea que compre o venda mucho por la app, y en el que ningún chat pasara desapercibido o se perdiera.
+
+**Precios y ofertas transparentes.** En el marketplace más usado de Latinoamérica las ofertas llegan por chats privados y son inconsistentes. Los demás interesados no las ven, así que nadie sabe cuánto vale realmente el artículo: el vendedor no puede fijar un valor con claridad y el comprador no sabe qué tan competitiva es su oferta. A esto se sumaba que venta directa y subasta convivían en el mismo espacio: en las pruebas de usabilidad que hicimos, la gente no distinguía cuándo un producto era negociable y cuándo no antes de abrir la publicación. Teníamos que hacer públicas las ofertas para que el valor se forme a la vista de todos, y dejar claro desde la tarjeta qué se puede negociar, con etiquetas de color y contadores de tiempo real.
+
+**Un sistema que generase confianza.** Identidades poco claras, pagos sin confirmar y entregas inciertas. Teníamos que validar la identidad de todos los usuarios y ofrecer un método de pago que protegiera a ambas partes.
 
 ## La decisión de diseño clave
 
@@ -42,7 +43,7 @@ Los tres problemas tenían una raíz común: el precio y las condiciones se nego
 - **Sin regateo privado:** el precio se forma con ofertas visibles, no con “precios base” irrisorios.
 - **Más confianza:** cero anonimato y reglas claras para ambas partes.
 
-Era una apuesta con un riesgo: que la gente confundiera subasta y venta directa. Lo descubrimos probando el prototipo y lo resolvimos en el diseño (ver Proceso).
+Era una apuesta con un riesgo: que la gente confundiera subasta y venta directa. Lo descubrimos probando el prototipo, y yo lo resolví en el diseño (ver Proceso).
 
 ## Proceso
 
@@ -50,15 +51,15 @@ Partimos de los problemas reales de comprar y vender entre personas y fuimos aco
 
 **Investigación.** Hicimos una auditoría competitiva y mapeamos los puntos de dolor del vendedor y del comprador: el caos de chats, el regateo y las estafas. Esos tres hallazgos fijaron lo que la app tenía que resolver primero.
 
-**Definición y diseño.** Rotamos los roles según las habilidades de cada quien, y yo me enfoqué en definir los flujos y prototipar. Diseñamos la app con una sola cuenta que alterna entre comprador y vendedor, una paleta de violetas y blancos que transmite confianza y un prototipo interactivo en Figma para recorrer los flujos completos.
+**Definición y diseño.** Rotamos los roles según las habilidades de cada quien, y yo me enfoqué en definir los flujos y prototipar. Diseñé la app con una sola cuenta que alterna entre comprador y vendedor, una paleta de violetas y blancos que transmite confianza y un prototipo interactivo en Figma para recorrer los flujos completos.
 
-**Pruebas e iteración.** Al probar el prototipo, los usuarios confundían las ventas directas con las subastas. Lo resolvimos con etiquetas de color (rojo para “Finaliza en”, verde para “Venta”) y contadores de tiempo real en cada tarjeta de producto.
+**Pruebas e iteración.** Al probar el prototipo, los usuarios confundían las ventas directas con las subastas. Lo resolví con etiquetas de color (rojo para “Finaliza en”, verde para “Venta”) y contadores de tiempo real en cada tarjeta de producto.
 
 **Qué aprendimos.** La simplicidad vence a la funcionalidad excesiva: lo que más ayudó a los vendedores fue ordenar, no agregar. Por eso agrupamos los mensajes por “Compra” y “Venta”.
 
 ## La solución: la subasta transparente
 
-Así se usa H2H:
+Así diseñé que se use H2H:
 
 - **Si vendes,** publicas tu artículo como venta directa o como subasta y ves las ofertas en un solo lugar, en vez de decenas de chats.
 - **Si compras,** sabes quién vende (identidad validada con INE/DNI) y cuánto falta para que termine la subasta.
@@ -74,6 +75,8 @@ Así se usa H2H:
 <img src="/case-studies/hand2hand/h2h-4.gif" alt="Hand2Hand: demostración de la app" width="1440" height="1080" loading="lazy" decoding="async">
 
 ## Los resultados
+
+Esto es lo que construimos y lo que logramos medir.
 
 **Funcionalidades implementadas**
 

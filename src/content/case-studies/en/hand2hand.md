@@ -17,22 +17,23 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 ## Overview
 
-**Problem context.** Today, selling what we no longer use is an economic need, but it happens in improvised chats with no guarantees. Sellers receive 5 to 15 conversations for a single product, with the same questions repeated and offers lost between messages, and buyers can’t tell whether a stranger can be trusted. According to the eBay Consumer Barometer (November 2025), 64% of Mexicans would buy used items if the price and condition inspire trust: the demand is there, what’s missing is order and safety.
+**Problem context.** Selling what we no longer use is an economic need, but it happens in improvised chats with no guarantees. Sellers receive 5 to 15 conversations for a single product, with the same questions repeated and offers lost between messages, and buyers can’t tell whether a stranger can be trusted. According to the eBay Consumer Barometer (November 2025), 64% of Mexicans would buy used items if the price and condition inspire trust: the demand is there, what’s missing is order and safety.
 
-**Product introduction.** H2H is a native Android app for person-to-person trading: an auction with the closeness of Facebook Marketplace and the safety of an escrow. The market sets the price in public, every user validates their identity and the payment is held inside the app until the buyer confirms delivery.
+**Product introduction.** I designed H2H, a native Android app for person-to-person trading: an auction with the closeness of Facebook Marketplace and the safety of an escrow. The market sets the price in public, every user validates their identity and the payment is held inside the app until the buyer confirms delivery.
 
-**My contribution.** I led the design team alongside 5 other designers for 12 weeks. I collaborated across several stages, starting with the competitive audit, and we rotated roles according to each person’s skills; I focused on defining flows and prototyping. My design goal was to bring order and trust back to peer-to-peer trading: selling shouldn’t feel like a full-time job, nor buying like a gamble.
+**My contribution.** I led the design team alongside 5 other designers for 12 weeks. I took part in several stages, starting with the competitive audit, and we rotated roles according to each person’s skills; I focused on defining flows and prototyping. My design goal was to bring order and trust back to peer-to-peer trading: selling shouldn’t feel like a full-time job, nor buying like a gamble.
 
 ## The challenge
 
-Hand2Hand was built for people who buy and sell second-hand items directly with each other: earning money from things they no longer need, or finding good prices. But existing marketplaces run on informal chats, unstructured negotiation and transactions between strangers. Sellers lose time on repetitive conversations; buyers lack the confidence to commit. Both sides need a transaction that feels simple, predictable and secure.
+We designed Hand2Hand for people who buy and sell second-hand items directly with each other: earning money from things they no longer need, or finding good prices. But the marketplaces we analyzed run on informal chats, unstructured negotiation and transactions between strangers. Sellers lose time on repetitive conversations; buyers lack the confidence to commit. Both sides need a transaction that feels simple, predictable and secure.
 
-We found four problems:
+The design challenge had three levels:
 
-- **Selling is hard to manage.** A single product can mean dozens of conversations, repeated questions and offers scattered across chats.
-- **Prices are negotiated in private.** Offers are inconsistent and invisible to other buyers, so sellers can't tell what an item is really worth.
-- **Strangers have little reason to trust each other.** Unclear identities, unconfirmed payments and uncertain delivery.
-- **Two ways to buy, one confusing marketplace.** Direct sales and auctions shared the same space. In usability tests, people couldn't tell them apart before interacting with a listing.
+**Clarity in chats between seller and buyer.** A single product can open dozens of conversations with the same questions and offers of every kind. We had to define a flow with a logical hierarchy, so users could tell at a glance what stage each transaction is in, whether they buy or sell a lot through the app, and so no chat goes unnoticed or gets lost.
+
+**Transparent prices and offers.** On the most widely used marketplace in Latin America, offers arrive in private chats and are inconsistent. Other interested buyers can't see them, so nobody knows what the item is really worth: sellers can't set a clear value, and buyers can't tell how competitive their offer is. On top of that, direct sales and auctions shared the same space: in the usability tests we ran, people couldn't tell whether a product was negotiable or not before opening the listing. We had to make offers public so the value is set in plain sight, and make it clear from the card what can be negotiated, with color labels and real-time countdowns.
+
+**A system that builds trust.** Unclear identities, unconfirmed payments and uncertain deliveries. We had to validate the identity of every user and offer a payment method that protects both sides.
 
 ## The defining design decision
 
@@ -42,23 +43,23 @@ All three problems shared a root cause: price and terms were negotiated in priva
 - **No private haggling:** the price is formed by visible offers, not absurd “base prices.”
 - **More trust:** zero anonymity and clear rules for both sides.
 
-It was a bet with a risk: people confusing auctions with direct sales. We found out while testing the prototype and solved it in the design (see Process).
+It was a bet with a risk: people confusing auctions with direct sales. We found out while testing the prototype, and I solved it in the design (see Process).
 
 ## Process
 
 We started from the real problems of buying and selling between people and narrowed down to a solution that could be tested and built on Android.
 
-**Research.** We ran a competitive audit and mapped the pain points of sellers and buyers: chat chaos, haggling and scams. Those three findings set what the app had to solve first.
+**Research.** We ran a competitive audit and we mapped the pain points of sellers and buyers: chat chaos, haggling and scams. Those three findings set what the app had to solve first.
 
-**Definition and design.** We rotated roles according to each person’s skills, and I focused on defining flows and prototyping. We designed the app around a single account that switches between buyer and seller, a palette of violets and whites that conveys trust, and an interactive Figma prototype to walk through the complete flows.
+**Definition and design.** We rotated roles according to each person’s skills, and I focused on defining flows and prototyping. I designed the app around a single account that switches between buyer and seller, a palette of violets and whites that conveys trust, and an interactive Figma prototype to walk through the complete flows.
 
-**Testing and iteration.** When testing the prototype, users confused direct sales with auctions. We solved it with color labels (red for “Ends in”, green for “Sale”) and real-time countdowns on every product card.
+**Testing and iteration.** When testing the prototype, users confused direct sales with auctions. I solved it with color labels (red for “Ends in”, green for “Sale”) and real-time countdowns on every product card.
 
 **What we learned.** Simplicity beats excessive functionality: what helped sellers most was order, not more features. That’s why we grouped messages by “Purchase” and “Sale”.
 
 ## The solution: the transparent auction
 
-This is how H2H works:
+This is how I designed H2H to work:
 
 - **If you sell,** you list your item as a direct sale or an auction and see the offers in one place, instead of dozens of chats.
 - **If you buy,** you know who is selling (identity validated with INE/DNI) and how long the auction has left.
@@ -74,6 +75,8 @@ This is how H2H works:
 <img src="/case-studies/hand2hand/h2h-4.gif" alt="Hand2Hand: app demo" width="1440" height="1080" loading="lazy" decoding="async">
 
 ## The results
+
+This is what we built and what we were able to measure.
 
 **Implemented features**
 

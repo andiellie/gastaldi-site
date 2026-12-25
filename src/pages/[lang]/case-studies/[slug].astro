@@ -131,6 +131,7 @@ const cells = [
   .cs-body ul, .cs-body ol { margin: 0 0 20px; padding-left: 28px; }
   .cs-body ul { list-style: disc; } .cs-body ol { list-style: decimal; }
   .cs-body li { margin: 0; padding-left: 4px; } .cs-body li + li { margin-top: 2px; }
+  .cs-body li > p { margin: 0; } .cs-body li > p + p { margin-top: 24px; } .cs-body li:has(> p) + li { margin-top: 40px; }
   .cs-body a { color: #0099ff; text-decoration: underline; }
   .cs-body img { display: block; width: 100%; height: auto; margin: 40px 0; border-radius: 16px; }
   .cs-body p > img:only-child { margin: 0; }
