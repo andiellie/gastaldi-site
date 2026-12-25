@@ -11,6 +11,7 @@ tags: ["E-commerce", "Mobile App", "Android"]
 order: 1
 heroSlot: true      # reserva espacio para la foto principal; cuando la tengas: heroImage: /case-studies/hand2hand/portada.webp
 cover: /case-studies/hand2hand/h2h-1.webp
+cover2: /case-studies/hand2hand/h2h-3.webp
 figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=1292-57380&p=f&viewport=286%2C-14%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1319%3A64211&page-id=2%3A4&embed-host=share"
 ---
 
@@ -24,11 +25,14 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 ## El reto
 
-**El calvario del vendedor (UX pain points):**
+Hand2Hand nació para quienes compran y venden artículos de segunda mano directamente entre personas: ganar dinero con lo que ya no usan o encontrar buenos precios. Pero los marketplaces existentes funcionan con chats informales, negociaciones sin estructura y transacciones entre desconocidos. El vendedor pierde tiempo en conversaciones repetidas; el comprador no tiene la confianza para decidirse. Ambos necesitan una transacción simple, predecible y segura.
 
-- **El caos del chat:** Un vendedor promedio en Facebook Marketplace gestiona entre 5 y 15 chats simultáneos por un solo artículo. El 40% de las ventas se pierden por falta de información clara o fatiga en la negociación.
-- **El “fantasma” del regateo:** El 60% de los interesados inicia la charla con un “precio base” irrisorio, desgastando la paciencia del vendedor.
-- **Inseguridad crítica:** En México y Argentina, las estafas virtuales en compraventa aumentaron un 21% en 2024. Los métodos más comunes: comprobantes de pago falsos (Oxxo/transferencias) y robos en el punto de entrega.
+Detectamos cuatro problemas:
+
+- **Vender es difícil de gestionar.** Un solo producto puede significar decenas de conversaciones, preguntas repetidas y ofertas dispersas en distintos chats.
+- **El precio se negocia en privado.** Las ofertas son inconsistentes y los demás compradores no las ven, así que el vendedor no sabe cuánto vale realmente su artículo.
+- **Entre desconocidos no hay motivos para confiar.** Identidades poco claras, pagos sin confirmar y entregas inciertas.
+- **Dos formas de comprar, un marketplace confuso.** Venta directa y subasta convivían en el mismo espacio. En las pruebas de usabilidad, la gente no distinguía una de otra antes de interactuar con la publicación.
 
 ## La decisión de diseño clave
 

@@ -7,6 +7,7 @@ duration: 8 semanas
 tags: ["Diseño Web", "UI UX", "Programación", "Front End"]
 order: 3
 cover: /case-studies/bens/bens-home.webp
+cover2: /case-studies/bens/bens-hoteles.webp
 liveUrl: https://bensar.vercel.app/
 ---
 

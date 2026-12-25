@@ -11,6 +11,7 @@ tags: ["E-commerce", "Mobile App", "Android"]
 order: 1
 heroSlot: true      # reserva espacio para la foto principal; cuando la tengas: heroImage: /case-studies/hand2hand/portada.webp
 cover: /case-studies/hand2hand/h2h-1.webp
+cover2: /case-studies/hand2hand/h2h-3.webp
 figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=1292-57380&p=f&viewport=286%2C-14%2C0.02&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1319%3A64211&page-id=2%3A4&embed-host=share"
 ---
 
@@ -24,11 +25,14 @@ figma: "https://embed.figma.com/proto/aDVyWurL3rYNsUQ6tj6sdO/H2H-andy?node-id=12
 
 ## The challenge
 
-**The seller’s ordeal (UX pain points):**
+Hand2Hand was built for people who buy and sell second-hand items directly with each other: earning money from things they no longer need, or finding good prices. But existing marketplaces run on informal chats, unstructured negotiation and transactions between strangers. Sellers lose time on repetitive conversations; buyers lack the confidence to commit. Both sides need a transaction that feels simple, predictable and secure.
 
-- **Chat chaos:** The average seller on Facebook Marketplace handles 5 to 15 simultaneous chats for a single item. 40% of sales are lost due to a lack of clear information or negotiation fatigue.
-- **The haggling “ghost”:** 60% of interested buyers open the conversation with an absurdly low “base price,” wearing down the seller’s patience.
-- **Critical insecurity:** In Mexico and Argentina, online buying and selling scams rose 21% in 2024. The most common methods: fake payment receipts (Oxxo/transfers) and theft at the handover point.
+We found four problems:
+
+- **Selling is hard to manage.** A single product can mean dozens of conversations, repeated questions and offers scattered across chats.
+- **Prices are negotiated in private.** Offers are inconsistent and invisible to other buyers, so sellers can't tell what an item is really worth.
+- **Strangers have little reason to trust each other.** Unclear identities, unconfirmed payments and uncertain delivery.
+- **Two ways to buy, one confusing marketplace.** Direct sales and auctions shared the same space. In usability tests, people couldn't tell them apart before interacting with a listing.
 
 ## The defining design decision
 

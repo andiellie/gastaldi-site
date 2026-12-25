@@ -20,6 +20,7 @@ const caseStudies = defineCollection({
     tags: z.array(z.string()).default([]),   // chips on project cards
     order: z.number().default(0),
     cover: z.string().optional(),
+    cover2: z.string().optional(),   // second image of the project: the home card swaps to it on hover
     hoverCard: z.boolean().default(false),  // hover card on the client name even when there is no liveUrl yet
     hidden: z.boolean().default(false),     // true = page exists but is not listed anywhere (home, index, related)
     figma: z.string().url().optional(),     // interactive prototype embed

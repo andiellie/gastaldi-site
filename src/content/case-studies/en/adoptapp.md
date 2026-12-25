@@ -8,6 +8,7 @@ scope: UX Research, UI Design
 tags: ["UI UX Design", "Open source project"]
 order: 2
 cover: /case-studies/adoptapp/adoptapp-1.webp
+cover2: /case-studies/adoptapp/adoptapp-2.webp
 hoverCard: true
 ---
 

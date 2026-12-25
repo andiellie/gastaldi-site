@@ -18,13 +18,31 @@ const projects = (await getCollection('case-studies'))
   <h2 class="mb-10 text-3xl font-semibold">{t.projects.title}</h2>
   <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p) => (
-      <article class="group/card flex flex-col items-center">
+      <article data-cover={p.data.cover} data-cover2={p.data.cover2} data-href={path(lang, `/case-studies/${p.id.split('/')[1]}`)} class="group/card flex cursor-pointer flex-col items-center">
         <FocusLens client:visible src={p.data.cover} alt={p.data.title} width={420} aspectRatio="3 / 4" zoom={2.4} diameter={150} showBadge={false} />
         <a href={path(lang, `/case-studies/${p.id.split('/')[1]}`)} class="mt-4 text-center opacity-0 transition duration-300 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:opacity-100 translate-y-1 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
-          <h3 class="text-lg font-semibold text-stone-100">{p.data.title}</h3>
+          <h3 class="text-2xl font-semibold tracking-tight text-stone-100">{p.data.title}</h3>
           <div class="mt-3"><TagPills tags={p.data.tags} size="sm" center /></div>
         </a>
       </article>
     ))}
   </div>
 </Section>
+
+<script>
+  // Whole card (image + name) opens the case study.
+  document.querySelectorAll<HTMLElement>('article[data-href]').forEach((card) => {
+    // Hover: the card image changes to another image of the same project.
+    const { cover, cover2 } = card.dataset;
+    if (cover && cover2) {
+      new Image().src = cover2;
+      const swap = (to: string) => { const img = card.querySelector('img'); if (img) img.src = to; };
+      card.addEventListener('pointerenter', () => swap(cover2));
+      card.addEventListener('pointerleave', () => swap(cover));
+    }
+    card.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) return;
+      window.location.href = card.dataset.href!;
+    });
+  });
+</script>
